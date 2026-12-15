@@ -1,0 +1,58 @@
+{
+  "method": "fermat",
+  "dataset": "eurosis.json",
+  "round": 3,
+  "grid": {
+    "rg_rel": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "screen_rel": [
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "eps_rel": [
+      0.3,
+      0.6,
+      1.0,
+      1.5,
+      2.0
+    ]
+  },
+  "n_trials": 50,
+  "n_ok": 50,
+  "criterion": "VCC_ex 最小（Bulge control に勝ち、下界違反 0 の中で）",
+  "chosen": {
+    "eps_rel": 1.5,
+    "method": "fermat",
+    "rg_rel": 2.0,
+    "screen_rel": 1.5,
+    "bound_violations": 0.0,
+    "bulge_vcc_excess": 2.2161877142103874,
+    "code_sha": "cbd15f45087a",
+    "distortion": 1.0785598388245217,
+    "h_check": 0.007017346881491138,
+    "ink_reduction": -0.13656414749235335,
+    "len_outside_frac": 0.03965412693273014,
+    "overshoot": 0.03957158163011291,
+    "run_sec": 25.0,
+    "status": "ok",
+    "vcc_excess": 1.4558397047192195
+  },
+  "fixed": {
+    "grid_rel": 0.25,
+    "rg_mode": "uniform",
+    "exclusion": true,
+    "exclusion_hops": 0,
+    "margin_rel": 1.0,
+    "min_margin_rel": 8.0,
+    "n_samples": 100,
+    "smooth_iters": 8,
+    "smooth_lambda": 0.25
+  }
+}

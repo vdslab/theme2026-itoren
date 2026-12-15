@@ -1,0 +1,40 @@
+{
+  "exp_id": "airlines-sepb-1ff5e3ae58",
+  "config": {
+    "name": "sepb",
+    "role": "baseline",
+    "dataset": "airlines.json",
+    "runner": "command",
+    "command": "python baselines/sepb.py --dataset {dataset} --out {out} --t 2.0 --rho 2.0",
+    "code": [
+      "baselines/sepb.py",
+      "baselines/epb.py",
+      "baselines/common_io.py"
+    ],
+    "params": {}
+  },
+  "config_path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\experiments\\configs\\airlines\\sepb.yaml",
+  "explore": false,
+  "key": {
+    "name": "sepb",
+    "runner": "command",
+    "params": {},
+    "command": "python baselines/sepb.py --dataset {dataset} --out {out} --t 2.0 --rho 2.0",
+    "dataset_sha": "bcd45b4c6549e3c0b0c6e9ced30a39361e15c5a7d97fbddaab8238b92339546f",
+    "code:baselines/sepb.py": "02102fd279f16396d97390489d1a383cd9a2fcdca708a95e08e422db993d41e7",
+    "code:baselines/epb.py": "ae6562ffe7e6fef651bcbd4179698b36faea4e42e48a6828197738d57fa6c47c",
+    "code:baselines/common_io.py": "1c409271e66640742ecf40620cd03ac0fa5cf8ec242ce26cfd73d948972d6988"
+  },
+  "git": {
+    "commit": "4f28b51aa4adb344a9926167eecdf9e38b90ec82",
+    "dirty": true
+  },
+  "started_utc": "2026-12-12T16:22:39.841665+00:00",
+  "elapsed_sec": 3.5,
+  "n_edges": 2101,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

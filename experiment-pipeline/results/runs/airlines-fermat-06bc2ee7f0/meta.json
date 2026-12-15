@@ -1,0 +1,51 @@
+{
+  "exp_id": "airlines-fermat-06bc2ee7f0",
+  "config": {
+    "name": "fermat",
+    "role": "proposed",
+    "dataset": "airlines.json",
+    "runner": "fermat_grid",
+    "workers": 8,
+    "params": {
+      "rg_rel": 64.0,
+      "eps_rel": 0.3,
+      "screen_rel": 0.2,
+      "grid_rel": 0.25,
+      "margin_rel": 1.0,
+      "n_samples": 100,
+      "smooth_iters": 8,
+      "smooth_lambda": 0.25
+    }
+  },
+  "config_path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\experiments\\configs\\airlines\\fermat.yaml",
+  "explore": false,
+  "key": {
+    "name": "fermat",
+    "runner": "fermat_grid",
+    "params": {
+      "rg_rel": 64.0,
+      "eps_rel": 0.3,
+      "screen_rel": 0.2,
+      "grid_rel": 0.25,
+      "margin_rel": 1.0,
+      "n_samples": 100,
+      "smooth_iters": 8,
+      "smooth_lambda": 0.25
+    },
+    "command": null,
+    "dataset_sha": "b5f41b604e7822dc14643e50023794d568393661833e1196340ba90ef5ceccff",
+    "code:fermat_grid_eb.py": "2122bf684190c031b05d54b8a870acc1b8b1aad6656fb789c3f458b6d24852fc"
+  },
+  "git": {
+    "commit": "c3c62ba81b1b93a16661ce0bfc3c552adeb506f9",
+    "dirty": true
+  },
+  "started_utc": "2026-12-14T22:13:16.689031+00:00",
+  "elapsed_sec": 6.7,
+  "n_edges": 1297,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

@@ -1,0 +1,6 @@
+$ python baselines/cubu_official.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-cubu_default-2043e8d368\edges.json --pR 0.05 --iterations 15 --image 1024
+nodes=235, edges=1297, pR=0.05, iterations=15, image=1024
+['Read: 1297 edges, 2594 control points', 'Total time (GPU): 34.819msecs, iter avg time: 2.32127 msecs, #iters: 15, kernel: 51.2 avg #points: 27943', 'params: fbo=1024 h=51.2 niter=15 eps=0.5 lambda=0.2 liter=1 spl=15 smooth_kernel=0.05 jitter=0.25 max_displacement=0.2 relaxation=0']
+done in 2.7s
+
+

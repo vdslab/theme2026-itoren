@@ -1,0 +1,6 @@
+$ python baselines/sepb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-sepb-1ff5e3ae58\edges.json --t 2.0 --rho 2.0
+nodes=235, edges=2101, t=2.0, rho=2.0
+unique edges=1297: {'spanner': 295, 'bundled': 982, 'too_long': 20}
+S-EPB done in 1.3s
+
+

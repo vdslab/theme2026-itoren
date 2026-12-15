@@ -1,0 +1,24 @@
+$ python baselines/kdeeb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-kdeeb-691c87b2cc\edges.json --h0 0.05 --decay 0.8 --iterations 20 --smooth 0.6 --step-rel 1.0
+nodes=235, edges=2101, h0=0.05, decay=0.8, iterations=20, step_rel=1.0, smooth=0.6
+iter 1/20: h=0.05, points=101552 (0.1s)
+iter 2/20: h=0.04, points=175613 (0.2s)
+iter 3/20: h=0.032, points=287259 (0.3s)
+iter 4/20: h=0.0256, points=373042 (0.5s)
+iter 5/20: h=0.02048, points=426195 (0.7s)
+iter 6/20: h=0.01638, points=435322 (0.8s)
+iter 7/20: h=0.01311, points=422490 (1.0s)
+iter 8/20: h=0.01049, points=385624 (1.2s)
+iter 9/20: h=0.008389, points=326723 (1.3s)
+iter 10/20: h=0.006711, points=262551 (1.5s)
+iter 11/20: h=0.005369, points=210939 (1.6s)
+iter 12/20: h=0.004295, points=187324 (1.7s)
+iter 13/20: h=0.003436, points=177075 (1.9s)
+iter 14/20: h=0.002749, points=171615 (2.0s)
+iter 15/20: h=0.002199, points=166541 (2.1s)
+iter 16/20: h=0.001759, points=162023 (2.2s)
+iter 17/20: h=0.001407, points=158019 (2.3s)
+iter 18/20: h=0.001126, points=154341 (2.4s)
+iter 19/20: h=0.0009007, points=151103 (2.5s)
+iter 20/20: h=0.0007206, points=148308 (2.6s)
+
+

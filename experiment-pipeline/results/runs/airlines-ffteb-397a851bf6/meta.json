@@ -1,0 +1,40 @@
+{
+  "exp_id": "airlines-ffteb-397a851bf6",
+  "config": {
+    "name": "ffteb",
+    "role": "baseline",
+    "dataset": "airlines.json",
+    "runner": "command",
+    "command": "python baselines/ffteb.py --dataset {dataset} --out {out} --h0 0.15 --decay 0.7 --step-rel 0.5 --iterations 15 --smooth 0.5 --image 1000",
+    "code": [
+      "baselines/ffteb.py",
+      "baselines/kdeeb.py",
+      "baselines/common_io.py"
+    ],
+    "params": {}
+  },
+  "config_path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\experiments\\configs\\airlines\\ffteb.yaml",
+  "explore": false,
+  "key": {
+    "name": "ffteb",
+    "runner": "command",
+    "params": {},
+    "command": "python baselines/ffteb.py --dataset {dataset} --out {out} --h0 0.15 --decay 0.7 --step-rel 0.5 --iterations 15 --smooth 0.5 --image 1000",
+    "dataset_sha": "bcd45b4c6549e3c0b0c6e9ced30a39361e15c5a7d97fbddaab8238b92339546f",
+    "code:baselines/ffteb.py": "3c70304a08ea3c5037898dceeb9fbe8a9e0bf8276b5e1a76239e8d6c7d3a045f",
+    "code:baselines/kdeeb.py": "1e6210f5c41ad109ed0d85dc6ca3e8dd5fa41e0d19586b3c67a303bc1b6b829d",
+    "code:baselines/common_io.py": "1c409271e66640742ecf40620cd03ac0fa5cf8ec242ce26cfd73d948972d6988"
+  },
+  "git": {
+    "commit": "4f28b51aa4adb344a9926167eecdf9e38b90ec82",
+    "dirty": true
+  },
+  "started_utc": "2026-12-12T16:22:33.246095+00:00",
+  "elapsed_sec": 6.5,
+  "n_edges": 2101,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

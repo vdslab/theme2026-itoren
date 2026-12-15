@@ -1,0 +1,5 @@
+$ node baselines/fdeb.js --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-fdeb-ceea24d498\edges.json
+nodes=1285, edges=7586, node v24.18.0
+FDEB done in 18.5s
+
+

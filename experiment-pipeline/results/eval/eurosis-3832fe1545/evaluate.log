@@ -1,0 +1,45 @@
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-b293afa3a2\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-b293afa3a2\edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-epb-50831894b9\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-epb-50831894b9\edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fdeb-1d954f90e6\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fdeb-1d954f90e6\edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-vcc-c4bf67c266\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-vcc-c4bf67c266\edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-kdeeb-c8e512c767\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-kdeeb-c8e512c767\edges.json)...
+避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: 3.240
+Evaluating Straight (baseline)...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-b293afa3a2\edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-epb-50831894b9\edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fdeb-1d954f90e6\edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-vcc-c4bf67c266\edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-kdeeb-c8e512c767\edges.json...
+
+=== Summary ===
+File                         InkReduction  Distortion  Ambiguity     Dist(min)       <=10      <=100     <=1000   Confusion(sum)
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                               --      1.0000     2.7106       3495.92      0.04%      0.47%      9.64%         1.31e+08
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-b293afa3a2\edges.json       19.80%      1.2427     4.3368         24.66      0.00%      0.30%      9.91%         0.00e+00
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-epb-50831894b9\edges.json       36.78%      1.1081     4.8911          0.00      0.06%      0.62%     10.09%         2.20e+08
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fdeb-1d954f90e6\edges.json       33.38%      2.2670     6.3613          0.00      0.09%      0.88%     11.14%         3.25e+08
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-vcc-c4bf67c266\edges.json      -25.21%      1.0437     2.4264          0.01      0.02%      0.37%      9.63%         5.06e+07
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-kdeeb-c8e512c767\edges.json       77.84%      2.8121    25.6890          0.00      0.09%      0.92%     11.65%         3.26e+08
+
+=== ボロノイ領域通過数 (エッジ1本あたり) ===
+避けられない通過数(下界)の平均 = 3.240  / サンプリング間隔 h = 10.75px
+File                              VCC   VCC_ex   ratio  Bulge_ex           判定  OutLen%  Out share%      hを半分に     下界違反        p値
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                        5.195    1.954   1.000        --         (基準)    0.00%       0.00%    +0.0077        0        --
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-b293afa3a2\edges.json    5.304    2.064   1.056     2.937      ◯ 膨らみ以上    1.81%       0.99%    +0.0068        2  9.30e-19
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-epb-50831894b9\edges.json    6.612    3.372   1.725     2.332    × 膨らみで説明可    0.00%       0.00%    +0.0060        0  0.00e+00
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fdeb-1d954f90e6\edges.json    9.655    6.415   3.283     6.686      ◯ 膨らみ以上    0.00%       0.00%    +0.0081        0  0.00e+00
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-fermat-vcc-c4bf67c266\edges.json    4.748    1.508   0.772     2.071      ◯ 膨らみ以上    3.94%       1.48%    +0.0068        3 1.18e-119
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-kdeeb-c8e512c767\edges.json   10.398    7.157   3.663     8.108      ◯ 膨らみ以上    0.26%       0.00%    +0.0086        1  0.00e+00
+ratio: 直線描画の余剰通過数に対する比（1未満なら直線より良い）
+OutLen%: 曲線長のうちノード群の凸包の外にある割合 / Out share%: 通過数のうち凸包の外でしか触れていない領域の割合
+hを半分に: サンプリング間隔を半分にしたときのVCCの相対変化（0に近ければ数値精度は十分）
+下界違反: 定理4より0が正しい。0でなければサンプリングの取りこぼしを疑う
+p値: 直線描画に対するエッジ単位の余剰通過数の差（Wilcoxon符号付き順位検定・両側）
+
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\eurosis-3832fe1545\eurosis_evaluate_result.json に保存しました。
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\eurosis-3832fe1545\eurosis_per_edge_vcc_excess.npz に保存しました。
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\eurosis-3832fe1545\eurosis_evaluate_ecdf.png に保存しました。
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\eurosis-3832fe1545\eurosis_evaluate_boxplot.png に保存しました。
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\eurosis-3832fe1545\eurosis_evaluate_vcc_boxplot.png に保存しました。

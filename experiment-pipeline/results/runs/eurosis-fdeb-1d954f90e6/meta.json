@@ -1,0 +1,38 @@
+{
+  "exp_id": "eurosis-fdeb-1d954f90e6",
+  "config": {
+    "name": "fdeb",
+    "role": "baseline",
+    "dataset": "eurosis.json",
+    "runner": "command",
+    "command": "python baselines/fdeb.py --dataset {dataset} --out {out} --K 0.1 --S0 30 --threshold 0.2 --I0 50 --C 6",
+    "code": [
+      "baselines/fdeb.py",
+      "baselines/common_io.py"
+    ],
+    "params": {}
+  },
+  "config_path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\experiments\\configs\\eurosis\\fdeb.yaml",
+  "explore": false,
+  "key": {
+    "name": "fdeb",
+    "runner": "command",
+    "params": {},
+    "command": "python baselines/fdeb.py --dataset {dataset} --out {out} --K 0.1 --S0 30 --threshold 0.2 --I0 50 --C 6",
+    "dataset_sha": "460e9cb776c949edfdb723de692d5aa051781a60554f24080663a4f1ca9d09d5",
+    "code:baselines/fdeb.py": "0a2113c6e1b35915232af6fd7941ca0362eca2613dd71ec9176a7ae647b8f48b",
+    "code:baselines/common_io.py": "1c409271e66640742ecf40620cd03ac0fa5cf8ec242ce26cfd73d948972d6988"
+  },
+  "git": {
+    "commit": "38877018a0dfad36a185515df1d1b25b80cfc30c",
+    "dirty": true
+  },
+  "started_utc": "2026-12-11T19:46:35.488297+00:00",
+  "elapsed_sec": 72.4,
+  "n_edges": 7586,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "exp_id": "eurosis-kdeeb-fb871d736e",
+  "config": {
+    "name": "kdeeb",
+    "role": "baseline",
+    "dataset": "eurosis.json",
+    "runner": "command",
+    "command": "python baselines/kdeeb.py --dataset {dataset} --out {out}",
+    "code": [
+      "baselines/kdeeb.py",
+      "baselines/common_io.py"
+    ],
+    "params": {}
+  },
+  "config_path": "experiments\\configs\\eurosis\\kdeeb.yaml",
+  "explore": false,
+  "key": {
+    "name": "kdeeb",
+    "runner": "command",
+    "params": {},
+    "command": "python baselines/kdeeb.py --dataset {dataset} --out {out}",
+    "dataset_sha": "460e9cb776c949edfdb723de692d5aa051781a60554f24080663a4f1ca9d09d5",
+    "code:baselines/kdeeb.py": "a976dec21837553142b4e201c3468d33ff5e2194a08e62eb5fd732dd5d18a9c2",
+    "code:baselines/common_io.py": "1c409271e66640742ecf40620cd03ac0fa5cf8ec242ce26cfd73d948972d6988"
+  },
+  "git": {
+    "commit": "b2f97ea54d76389624d8b66b4852788e838137ca",
+    "dirty": true
+  },
+  "started_utc": "2026-12-11T08:05:02.536427+00:00",
+  "elapsed_sec": 21.5,
+  "n_edges": 7586,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

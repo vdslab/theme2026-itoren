@@ -1,0 +1,38 @@
+{
+  "method": "sepb",
+  "dataset": "airlines.json",
+  "round": 1,
+  "grid": {
+    "t": [
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0
+    ],
+    "rho": [
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ]
+  },
+  "n_trials": 20,
+  "n_ok": 20,
+  "criterion": "曖昧さ（EPB の定義, δ=1）<= 既定値の 0.7855 の中で Ink Reduction 最大",
+  "chosen": {
+    "method": "sepb",
+    "rho": 2.0,
+    "t": 2.0,
+    "amb_epb1": 0.7854697717501417,
+    "amb_epb2": 0.04554416818833352,
+    "ambiguity": 3.771360631952281,
+    "code_sha": "d7ee752d1f56",
+    "distortion": 1.0820781053472805,
+    "ink_reduction": 0.4314341242739341,
+    "overshoot": 0.0,
+    "run_sec": 6.8,
+    "status": "ok"
+  },
+  "fixed": null
+}

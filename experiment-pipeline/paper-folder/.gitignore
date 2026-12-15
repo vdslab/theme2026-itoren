@@ -1,0 +1,16 @@
+# LaTeX の中間ファイル（main.pdf は提出物なので追跡してよいが、既定では除外）
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.synctex.gz(busy)
+*.run.xml
+*.toc
+main.pdf
+*.brf
+main_ja.pdf
+figures/*.pdf

@@ -1,0 +1,33 @@
+\section{結果}
+\label{sec:results}
+% 英語版 sections/results.tex の訳。数値はすべて \Res{...}。評価は eurosis、調整は airlines
+
+全指標を\cref{tab:res-eurosis-ja,tab:res-airlines-ja}に、描画を\cref{fig:teaser,fig:airlines}に示す。
+
+\paragraph{バンドリング手法との比較}
+eurosis では、どの比較手法に対しても、提案手法のほうが通過数の少ないエッジが多いエッジより有意に多かった。airlines では EPB と S-EPB に対しては同じだったが、CUBu との差は有意でなかった（$p=$\,\Res{AirlinesVsPCubu}）。
+
+\paragraph{直線との比較}
+どちらのデータでも、提案手法を含むすべてのバンドリング手法で、直線より通過数が多いエッジのほうが少ないエッジより多い。
+
+\paragraph{レイアウトの外に出た曲線}
+比較手法の曲線はノードの凸包の内側に収まるが、提案手法では曲線長のうち eurosis で \Res{EurosisFermatOutLenPct}\%、airlines で \Res{AirlinesFermatOutLenPct}\% が凸包の外にある。
+eurosis ではこの割合は小さいが、airlines での結果の一部は、レイアウトの外側を回したエッジによるのかもしれない。
+
+\paragraph{インクと曖昧さ}
+節約できるインクは、eurosis（提案手法 \Res{EurosisFermatInk}、比較手法 \Res{EurosisSepbInk}〜\Res{EurosisCubuInk}）でも airlines でも提案手法が最も少ない。
+曖昧さはどちらのデータでも提案手法が最も高い（eurosis で \Res{EurosisFermatAmbOne}、比較手法は \Res{EurosisSepbAmbOne}〜\Res{EurosisEpbAmbOne}）。
+
+\begin{table}[tb]
+  \caption{eurosis の結果。Ink: Ink Reduction（大きいほど良い）、Dist.: 歪み（曲線長と直線長の比）、Amb.: 曖昧さ（この 2 つは小さいほど良い）、$\sum\VCC$: 式 (\ref{eq:vccex}) の $\VCC$ を全エッジについて足したもの（手法の比較はエッジごとに本文で行う）、Out: 曲線長のうちノードの凸包の外にある割合。}
+  \label{tab:res-eurosis-ja}
+  \small\centering
+  \ResultTable{eurosis}
+\end{table}
+
+\begin{table}[tb]
+  \caption{airlines の結果。列は\cref{tab:res-eurosis-ja}と同じ。}
+  \label{tab:res-airlines-ja}
+  \small\centering
+  \ResultTable{airlines}
+\end{table}

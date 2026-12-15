@@ -1,0 +1,47 @@
+{
+  "method": "kdeeb",
+  "dataset": "airlines.json",
+  "round": "replay",
+  "grid": {
+    "h0": [
+      0.02,
+      0.03,
+      0.05,
+      0.1
+    ],
+    "decay": [
+      0.6,
+      0.8,
+      0.9
+    ],
+    "iterations": [
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      30.0
+    ],
+    "smooth": [
+      0.3,
+      0.6,
+      0.8
+    ]
+  },
+  "n_trials": 59,
+  "n_ok": 59,
+  "criterion": "Ink Reduction 最大（overshoot < 0.25 の中で）",
+  "chosen": {
+    "decay": 0.8,
+    "h0": 0.05,
+    "iterations": 20.0,
+    "method": "kdeeb",
+    "smooth": 0.6,
+    "code_sha": "3a93392d9eac",
+    "distortion": 1.6162935879563907,
+    "ink_reduction": 0.865668999919543,
+    "overshoot": 0.0009735398591677404,
+    "run_sec": 8.3,
+    "status": "ok"
+  },
+  "fixed": null
+}

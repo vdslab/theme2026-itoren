@@ -1,0 +1,15 @@
+% 要旨（150〜200 語）。数値は \Res で入れる。日本語版 sections_ja/abstract.tex も合わせる
+Edge bundling reduces clutter in node-link diagrams, but bundles frequently run across
+dense groups of nodes they are not connected to, which makes it hard to tell whether an
+edge ends at a node or merely passes it.
+We propose an edge bundling method, inspired by gravitational lensing, that steers bundles
+around unrelated clusters.
+The nodes induce a refractive-index field, and each edge is drawn as the least-time
+light path between its endpoints in that field, computed with the fast marching method.
+The field is built from the nodes alone, without any edge--edge attraction.
+To measure how much a drawing intrudes on unrelated nodes, we count
+the Voronoi cells of non-incident nodes that each edge crosses ($\VCC$).
+On a clustered dataset, our method crossed fewer unrelated cells than CUBu, edge-path bundling
+and S-EPB on more edges than it crossed more, with many edges tied.
+It saves less ink, makes more nodes appear falsely connected, and, like all baselines, makes more
+edges cross more cells than straight lines than fewer.

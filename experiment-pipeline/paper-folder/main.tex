@@ -1,0 +1,69 @@
+% PacificVis 2027 VisNotes 投稿原稿（VGTC conference 形式、参考文献込み 6 ページ以内）
+% ビルド: latexmk main.tex   （設定は latexmkrc。PDF は main.pdf）
+%
+% 査読モードの切り替え:
+%   PacificVis は single-blind / double-blind を選べる。double-blind にするときは
+%   下の [review] を有効にし、\onlineid に PCS の ID を入れ、本文の自己言及を消す。
+\documentclass{vgtc}                 % 最終版・single-blind 投稿
+%\documentclass[review]{vgtc}        % double-blind 投稿
+
+\graphicspath{{figures/}}
+
+\usepackage{times}
+\renewcommand*\ttdefault{txtt}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{CJKutf8}   % 下書き用：\TODO や仮枠の日本語メモを表示するためだけに使う（本文は英語）
+\newcommand{\JP}[1]{\begin{CJK}{UTF8}{ipxm}#1\end{CJK}}
+
+\onlineid{0}
+\vgtccategory{Research}
+\vgtcinsertpkg
+
+\input{macros}
+
+% ---------------------------------------------------------------- タイトル
+\title{Gravitational-Lensing Edge Bundling}
+% TODO: タイトルは仮
+\author{Ren Ito, Yosuke Onoue\\ \scriptsize Nihon University}
+\shortauthor{Ito, Onoue}
+
+\teaser{
+  \centering
+  \Figure{compare_eurosis.png}{0.82\linewidth}{Eurosis: Straight / Ours / EPB / S-EPB / CUBu}
+  \caption{The eurosis graph drawn with straight lines, our method and three bundling methods, all
+    with the same line width, color and opacity, and the same extent so that curves leaving the
+    layout are visible.
+    In our drawing, many edges wrap around nodes and clusters.}
+  \label{fig:teaser}
+}
+
+\abstract{
+  \input{sections/abstract}
+}
+
+\keywords{Edge bundling, edge routing, graph visualization, Fermat's principle, fast marching, Voronoi diagram.}
+
+\begin{document}
+
+\firstsection{Introduction}
+\maketitle
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+\input{sections/metric}
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/discussion}
+
+\acknowledgments{
+  \input{sections/acknowledgments}
+}
+
+\bibliographystyle{abbrv-doi-hyperref}
+\bibliography{refs}
+\end{document}

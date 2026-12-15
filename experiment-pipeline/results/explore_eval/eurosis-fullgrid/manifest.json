@@ -1,0 +1,34 @@
+{
+  "paper_eval": "eurosis-2de8340400",
+  "methods": [
+    {
+      "exp_id": "eurosis-fermat-0297914c90",
+      "name": "fermat",
+      "role": "proposed",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-fermat-0297914c90\\edges.json"
+    },
+    {
+      "exp_id": "eurosis-cubu-1bec88f41f",
+      "name": "cubu",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-cubu-1bec88f41f\\edges.json"
+    },
+    {
+      "exp_id": "eurosis-epb-ea54c819d4",
+      "name": "epb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-epb-ea54c819d4\\edges.json"
+    },
+    {
+      "exp_id": "eurosis-sepb-31ceb83ddc",
+      "name": "sepb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-sepb-31ceb83ddc\\edges.json"
+    },
+    {
+      "exp_id": "eurosis-fermat-fullgrid-e247076735",
+      "name": "fermat-fullgrid",
+      "role": "explore"
+    }
+  ]
+}

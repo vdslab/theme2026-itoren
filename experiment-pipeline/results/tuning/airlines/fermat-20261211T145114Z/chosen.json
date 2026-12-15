@@ -1,0 +1,72 @@
+{
+  "method": "fermat",
+  "dataset": "airlines.json",
+  "round": "replay",
+  "grid": {
+    "rg_rel": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0
+    ],
+    "screen_rel": [
+      0.15,
+      0.2,
+      0.25,
+      0.35,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "eps_rel": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.6,
+      1.0,
+      1.5,
+      2.0
+    ]
+  },
+  "n_trials": 121,
+  "n_ok": 121,
+  "criterion": "Ink Reduction 最大（overshoot < 0.25 の中で）。VCC_ex は使わない",
+  "chosen": {
+    "eps_rel": 0.3,
+    "method": "fermat",
+    "rg_rel": 32.0,
+    "screen_rel": 0.25,
+    "bound_violations": 0.0,
+    "bulge_vcc_excess": 4.690623512613041,
+    "code_sha": "cbd15f45087a",
+    "distortion": 1.3458377039893334,
+    "h_check": 0.008021390374331583,
+    "ink_reduction": 0.23234196565057097,
+    "len_outside_frac": 0.16671306510016123,
+    "overshoot": 0.03396562638114974,
+    "run_sec": 19.2,
+    "status": "ok",
+    "vcc_excess": 3.7534507377439317
+  },
+  "fixed": {
+    "grid_rel": 0.25,
+    "rg_mode": "uniform",
+    "exclusion": true,
+    "exclusion_hops": 0,
+    "margin_rel": 1.0,
+    "min_margin_rel": 8.0,
+    "n_samples": 100,
+    "smooth_iters": 8,
+    "smooth_lambda": 0.25
+  }
+}

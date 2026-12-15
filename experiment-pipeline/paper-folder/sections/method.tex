@@ -1,0 +1,84 @@
+\section{Method}
+\label{sec:method}
+% 実装: fermat_grid_eb.py（kernel, build_n_grid, solve_edge, run_bundling）。
+% 説明を変えるときは必ず実装と突き合わせる（CLAUDE.md のルール）。
+
+Let $G=(V,E)$ be a graph with node positions $q_i\in\mathbb{R}^2$, and let $\dnn$ be the
+median distance from a node to its nearest other node.
+We use the median rather than the mean or the minimum because it is not affected by a few
+isolated nodes or by nodes that almost coincide.
+$\dnn$ sets the unit of every length parameter, so the method is invariant to the scale of
+the layout.
+
+\paragraph{Refractive field.}
+The refractive index $n(p)$ states how slowly light travels at a point $p$: $n=1$ is empty
+space, and where the index is $n$, light is $n$ times slower.
+Every node is a planet of the same mass $m$, which sets how
+strongly a node slows light down.
+A node of unit mass raises the index at distance $r$ from it by
+\begin{equation}
+  K(r) = \frac{\exp(-r/R)}{\sqrt{r^2+\varepsilon^2}} ,
+  \label{eq:kernel}
+\end{equation}
+where $\varepsilon$ and $R$ are lengths.
+The length $\varepsilon$ sets the width of a node's peak: it rounds off the peak at the height
+$1/\varepsilon$, so that $K$ stays finite on the node itself.
+The length $R$ sets how far the effect of a node reaches: because of the factor $\exp(-r/R)$,
+the effect almost vanishes a few multiples of $R$ away from the node.
+Without $\varepsilon$ and the factor $\exp(-r/R)$, $K=1/r$, which is how a mass slows light in
+gravitational lensing.
+But $1/r$ grows without bound on the node and decreases only slowly far from it.
+Far from the nodes, the slow tails of all nodes then add up to a smooth bowl over the whole
+layout in which paths hardly bend however large $m$ is.
+$\varepsilon$ and $R$ prevent these two problems, and because $\varepsilon$ is separate from $m$,
+the width and the height of the peak can be set independently.
+With the value of $R$ used in our experiments (\Tune{FermatScreenRel}\,$\dnn$), each node
+affects only its close surroundings, so our method shares with gravitational lensing the
+least-time principle rather than the shape of the field.
+Summing over all nodes gives the field
+\begin{equation}
+  n(p) = 1 + \sum_{i\in V} m\,K(\lVert p-q_i\rVert) .
+  \label{eq:field}
+\end{equation}
+The field depends on the nodes only: there is no term that attracts edges to each other.
+
+\paragraph{Per-edge field.}
+An edge must not be repelled by its own endpoints, which would otherwise sit at the top of their
+own peaks of $n$.
+For an edge between nodes $s$ and $t$ we therefore use the field without their contributions,
+\begin{equation}
+  n_{st}(p) = n(p) - m\,K(\lVert p-q_s\rVert) - m\,K(\lVert p-q_t\rVert) .
+  \label{eq:fieldst}
+\end{equation}
+
+\paragraph{Least-time path.}
+The edge is drawn as the curve $\gamma$ from $q_s$ to $q_t$ along which light takes the least
+time in the field $n_{st}$, that is, the curve that minimizes
+\begin{equation}
+  L(\gamma) = \int_\gamma n_{st}(p)\,\mathrm{d}s ,
+  \label{eq:optical}
+\end{equation}
+where $\mathrm{d}s$ is the length element along $\gamma$.
+Methods that start from the straight line and move it step by step can stay stuck in a
+cluster that the straight line crosses.
+We instead compute the fastest path among all paths on a grid within a rectangle around the
+edge, so the result does not depend on a starting curve and may pass a cluster on either side.
+\begin{enumerate}
+  \item The field $n$ of \cref{eq:field} is computed once on a global grid of cell width $h$.
+    Each node's mass is split among the four nearest grid cells in proportion to its
+    closeness to them, and the sum of $K$ over all nodes is then obtained for every cell at
+    once by a convolution computed with the FFT.
+  \item For each edge, the path is searched only within a rectangle, which limits how far it can
+    detour: the axis-parallel rectangle with $q_s$ and $q_t$ as opposite corners, enlarged on
+    every side by the edge length $\lVert q_t-q_s\rVert$.
+    In this rectangle we subtract the terms of $q_s$ and $q_t$ from $n$ to obtain $n_{st}$.
+  \item In this rectangle, the fast marching method~\cite{sethian1996fmm} computes the
+    travel time $T$ from $q_s$ with speed $1/n_{st}$, i.e.\ it solves
+    $\lVert\nabla T\rVert = n_{st}$.
+    The path is recovered by descending $\nabla T$ from $q_t$ back to $q_s$.
+  \item Every path is resampled to equally spaced points in arc length and smoothed with
+    a few Laplacian steps with fixed endpoints, which removes staircase artifacts of the
+    grid. Edges whose endpoints are within about two cells are drawn straight.
+\end{enumerate}
+Edges are independent, so step 2--4 run in parallel.
+

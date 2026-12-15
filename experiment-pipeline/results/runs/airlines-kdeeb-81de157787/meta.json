@@ -1,0 +1,38 @@
+{
+  "exp_id": "airlines-kdeeb-81de157787",
+  "config": {
+    "name": "kdeeb",
+    "role": "baseline",
+    "dataset": "airlines.json",
+    "runner": "command",
+    "command": "python baselines/kdeeb.py --dataset {dataset} --out {out}",
+    "code": [
+      "baselines/kdeeb.py",
+      "baselines/common_io.py"
+    ],
+    "params": {}
+  },
+  "config_path": "experiments\\configs\\airlines\\kdeeb.yaml",
+  "explore": false,
+  "key": {
+    "name": "kdeeb",
+    "runner": "command",
+    "params": {},
+    "command": "python baselines/kdeeb.py --dataset {dataset} --out {out}",
+    "dataset_sha": "bcd45b4c6549e3c0b0c6e9ced30a39361e15c5a7d97fbddaab8238b92339546f",
+    "code:baselines/kdeeb.py": "a976dec21837553142b4e201c3468d33ff5e2194a08e62eb5fd732dd5d18a9c2",
+    "code:baselines/common_io.py": "1c409271e66640742ecf40620cd03ac0fa5cf8ec242ce26cfd73d948972d6988"
+  },
+  "git": {
+    "commit": "b2f97ea54d76389624d8b66b4852788e838137ca",
+    "dirty": true
+  },
+  "started_utc": "2026-12-11T08:04:25.078606+00:00",
+  "elapsed_sec": 17.1,
+  "n_edges": 2101,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

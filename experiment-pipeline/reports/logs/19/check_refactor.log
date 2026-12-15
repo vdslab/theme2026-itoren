@@ -1,0 +1,6 @@
+   d = 86.0px → m = 5503.9, ε = 25.8px, R = 17.2px, h = 21.5px (605×605)
+   6462 edges in 17.6s
+[eurosis] eurosis-fermat-0297914c90: ファイルが同一 True、点の最大差 0、差のあるエッジ 0/6462
+   d = 188.1px → m = 12038.1, ε = 56.4px, R = 37.6px, h = 47.0px (277×277)
+   1297 edges in 7.7s
+[airlines] airlines-fermat-7ba74ba5e6: ファイルが同一 True、点の最大差 0、差のあるエッジ 0/1297

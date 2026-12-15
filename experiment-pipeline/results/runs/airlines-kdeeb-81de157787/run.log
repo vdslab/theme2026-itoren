@@ -1,0 +1,6 @@
+$ python baselines/kdeeb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-kdeeb-81de157787\edges.json
+nodes=235, edges=2101, datashader 0.19.1
+hammer_bundle params (defaults): {'x': 'x', 'y': 'y', 'source': 'source', 'target': 'target', 'weight': 'weight', 'include_edge_id': False, 'initial_bandwidth': 0.05, 'decay': 0.7, 'iterations': 4, 'batch_size': 20000, 'tension': 0.3, 'accuracy': 500, 'advect_iterations': 50, 'min_segment_length': 0.008, 'max_segment_length': 0.016, 'use_dask': False}
+hammer_bundle done in 3.1s
+
+

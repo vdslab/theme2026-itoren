@@ -1,0 +1,19 @@
+# 試し用（論文には載らない）。R=2d（伊藤の指示, 2026-12-15）。ほかは論文の fermat と同じ
+name: fermat-R2
+role: explore
+dataset: airlines.json
+runner: fermat_grid
+workers: 8            # 速度だけに効く。exp_id には入らない
+params:
+  rg_rel: 64.0
+  eps_rel: 0.3
+  screen_rel: 2.0
+  grid_rel: 0.25
+  rg_mode: uniform
+  exclusion: true
+  exclusion_hops: 0
+  margin_rel: 1.0
+  min_margin_rel: 8.0
+  n_samples: 100
+  smooth_iters: 8
+  smooth_lambda: 0.25

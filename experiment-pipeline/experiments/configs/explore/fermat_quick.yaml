@@ -1,0 +1,14 @@
+# 試し用（論文には載らない）。limit が使えるのは explore だけ
+name: fermat-quick
+role: proposed
+dataset: eurosis.json
+runner: fermat_grid
+params:
+  rg_rel: 2.0
+  eps_rel: 0.3
+  screen_rel: 1.5
+  grid_rel: 0.25
+  exclusion_hops: 0
+  margin_rel: 1.0
+  min_margin_rel: 8.0
+  limit: 200

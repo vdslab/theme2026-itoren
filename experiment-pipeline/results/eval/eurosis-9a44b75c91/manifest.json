@@ -1,0 +1,36 @@
+{
+  "dataset": "eurosis.json",
+  "label": "eurosis_",
+  "methods": [
+    {
+      "exp_id": "eurosis-fermat-8ffd04ea49",
+      "name": "fermat",
+      "role": "proposed",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-fermat-8ffd04ea49\\edges.json"
+    },
+    {
+      "exp_id": "eurosis-cubu-1bec88f41f",
+      "name": "cubu",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-cubu-1bec88f41f\\edges.json"
+    },
+    {
+      "exp_id": "eurosis-cubu_default-24f1060fa1",
+      "name": "cubu_default",
+      "role": "reference",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-cubu_default-24f1060fa1\\edges.json"
+    },
+    {
+      "exp_id": "eurosis-epb-ea54c819d4",
+      "name": "epb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-epb-ea54c819d4\\edges.json"
+    },
+    {
+      "exp_id": "eurosis-sepb-31ceb83ddc",
+      "name": "sepb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-sepb-31ceb83ddc\\edges.json"
+    }
+  ]
+}

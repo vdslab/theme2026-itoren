@@ -1,0 +1,17 @@
+# 提案手法。run_bundling() はパラメータに既定値を持たないので、全パラメータをここに書く
+# 2026-12-15 に fermat_grid_eb.py を論文どおりに整理し、使わない rg_mode / exclusion / exclusion_hops / min_margin_rel を消した（出力は整理前と同一。reports/19）
+# rg_rel / screen_rel / eps_rel は airlines（開発データ）で Ink Reduction 最大として調整（reports/tuning_fermat.md、reports/08、重複をなくしたデータで調整し直した値: reports/14）。ほかは固定
+name: fermat
+role: proposed
+dataset: airlines.json
+runner: fermat_grid
+workers: 8            # 速度だけに効く。exp_id には入らない
+params:
+  rg_rel: 64.0
+  eps_rel: 0.3
+  screen_rel: 0.2
+  grid_rel: 0.25
+  margin_rel: 1.0
+  n_samples: 100
+  smooth_iters: 8
+  smooth_lambda: 0.25

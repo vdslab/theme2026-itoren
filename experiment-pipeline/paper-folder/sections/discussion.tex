@@ -1,0 +1,37 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+% 日本語版 sections_ja/discussion.tex も合わせて直す
+
+\paragraph{What the results support.}
+On eurosis, against every baseline, our method crossed fewer unrelated cells on more edges than
+it crossed more.
+On airlines this held against EPB and S-EPB, but the difference from CUBu was not significant.
+The results do not show that our method intrudes less than an unbundled drawing.
+Among the bundling methods we compared, ours is therefore the choice when edges should cross few
+cells of unrelated nodes, and the baselines are the better choice when saving ink or low
+ambiguity comes first.
+
+\paragraph{$\VCC$ and ambiguity.}
+An edge that passes over a node can look as if it ends there; $\VCC$ counts such cases.
+Ambiguity~\cite{wallinger2022epb} counts nodes that appear connected through nearly parallel
+curves.
+On eurosis our method crosses fewer unrelated cells than the baselines, but on both datasets its
+ambiguity is the highest, so it does not reduce false connections in general.
+Reducing both at once is left for future work.
+
+\paragraph{Limitations.}
+Edges are not independent, so the $p$-values overstate the certainty of the per-edge comparison.
+We evaluated on two datasets only, with one parameter setting per method.
+Paths are the fastest only up to the grid resolution.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We routed edges as least-time light paths through a refractive field induced by the nodes alone,
+and measured intrusion into unrelated nodes with the number of crossed Voronoi cells.
+On eurosis, against CUBu, EPB and S-EPB, our method crossed fewer unrelated cells on more edges
+than it crossed more, while saving less ink, making more nodes appear falsely connected, and,
+like all baselines, making more edges cross more cells than straight lines than fewer.
+Among these bundling methods, we therefore recommend ours when edges should not appear to pass
+through unrelated nodes.
+Future work includes evaluation on further clustered datasets, a faster path solver, and
+comparison with further bundling and routing methods.

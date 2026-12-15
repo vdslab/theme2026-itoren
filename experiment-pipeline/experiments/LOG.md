@@ -1,0 +1,151 @@
+# 実験ログ（run.py / evaluate_all.py が自動で追記。手でも追記してよい）
+
+- 2026-12-11T08:04:21.748614+00:00 OK   airlines-epb-8056d2d3e2 (3s, 2101 edges) config=experiments\configs\airlines\epb.yaml
+- 2026-12-11T08:04:25.078606+00:00 OK   airlines-kdeeb-81de157787 (17s, 2101 edges) config=experiments\configs\airlines\kdeeb.yaml
+- 2026-12-11T08:04:43.764226+00:00 OK   airlines-fdeb-ada2b94b29 (7s, 2101 edges) config=experiments\configs\airlines\fdeb.yaml
+- 2026-12-11T08:04:51.459423+00:00 OK   eurosis-epb-50831894b9 (11s, 7586 edges) config=experiments\configs\eurosis\epb.yaml
+- 2026-12-11T08:05:02.536427+00:00 OK   eurosis-kdeeb-fb871d736e (21s, 7586 edges) config=experiments\configs\eurosis\kdeeb.yaml
+- 2026-12-11T08:05:24.557331+00:00 OK   eurosis-fdeb-ceea24d498 (20s, 7586 edges) config=experiments\configs\eurosis\fdeb.yaml
+- 20261211T083852Z TUNE epb on eurosis.json: 12 trials (12 ok) → results/tuning/epb-20261211T083852Z/chosen.json
+- 20261211T084031Z TUNE fdeb on eurosis.json: 20 trials (20 ok) → results/tuning/fdeb-20261211T084031Z/chosen.json
+- 20261211T084446Z TUNE kdeeb on eurosis.json: 36 trials (36 ok) → results/tuning/kdeeb-20261211T084446Z/chosen.json
+- 20261211T084801Z TUNE fermat on eurosis.json: 18 trials (18 ok) → results/tuning/fermat-20261211T084801Z/chosen.json
+- 20261211T090931Z TUNE fdeb on eurosis.json: 17 trials (34 ok) → results/tuning/fdeb-20261211T090931Z/chosen.json
+- 20261211T091407Z TUNE kdeeb on eurosis.json: 23 trials (59 ok) → results/tuning/kdeeb-20261211T091407Z/chosen.json
+- 20261211T092101Z TUNE fermat on eurosis.json: 18 trials (18 ok) → results/tuning/fermat-20261211T092101Z/chosen.json
+- 20261211T093234Z TUNE fermat on eurosis.json: 14 trials (32 ok) → results/tuning/fermat-20261211T093234Z/chosen.json
+- 2026-12-11T09:41:19.741636+00:00 OK   eurosis-kdeeb-c8e512c767 (16s, 7586 edges) config=experiments\configs\eurosis\kdeeb.yaml
+- 2026-12-11T09:41:36.736733+00:00 OK   eurosis-fdeb-8a1abbb5a4 (48s, 7586 edges) config=experiments\configs\eurosis\fdeb.yaml
+- 2026-12-11T09:42:24.905642+00:00 OK   airlines-kdeeb-691c87b2cc (4s, 2101 edges) config=experiments\configs\airlines\kdeeb.yaml
+- 2026-12-11T09:42:29.147434+00:00 OK   airlines-fdeb-d5ce298620 (23s, 2101 edges) config=experiments\configs\airlines\fdeb.yaml
+- 20261211T094115Z TUNE fermat on eurosis.json: 18 trials (50 ok) → results/tuning/fermat-20261211T094115Z/chosen.json
+- 2026-12-11T09:52:30.203670+00:00 OK   eurosis-fermat-ebdc778aa7 (24s, 7586 edges) config=experiments\configs\eurosis\fermat.yaml
+- 2026-12-11T09:52:55.066332+00:00 OK   airlines-fermat-45afebe9a4 (11s, 2101 edges) config=experiments\configs\airlines\fermat.yaml
+- EVAL OK airlines (4 methods) → airlines-c5f71a4097
+- EVAL OK eurosis (4 methods) → eurosis-d8a1a84440
+- 20261211T103321Z TUNE fermat on eurosis.json: 25 trials (75 ok) → results/tuning/fermat-20261211T103321Z/chosen.json
+- 20261211T104930Z TUNE fermat on eurosis.json: 17 trials (92 ok) → results/tuning/fermat-20261211T104930Z/chosen.json
+- 20261211T110039Z TUNE fermat on eurosis.json: 12 trials (104 ok) → results/tuning/fermat-20261211T110039Z/chosen.json
+- 20261211T110847Z TUNE fermat on eurosis.json: 17 trials (121 ok) → results/tuning/fermat-20261211T110847Z/chosen.json
+- 2026-12-11T11:20:08.540330+00:00 OK   eurosis-fermat-79947f638d (26s, 7586 edges) config=experiments\configs\eurosis\fermat.yaml
+- 2026-12-11T11:20:37.209685+00:00 OK   eurosis-fermat-vcc-a0ce3d9f72 (27s, 7586 edges) config=experiments\configs\eurosis\fermat_vcc.yaml
+- 2026-12-11T11:21:05.091457+00:00 OK   airlines-fermat-74fc4033f5 (12s, 2101 edges) config=experiments\configs\airlines\fermat.yaml
+- 2026-12-11T11:21:17.308668+00:00 OK   airlines-fermat-vcc-2151e1ac6e (11s, 2101 edges) config=experiments\configs\airlines\fermat_vcc.yaml
+- EVAL OK airlines (5 methods) → airlines-67ac071202
+- EVAL OK eurosis (5 methods) → eurosis-44f9951667
+- 20261211T144613Z TUNE fdeb on airlines: 37 trials (37 ok) → results/tuning/airlines/fdeb-20261211T144613Z/chosen.json
+- 20261211T144911Z TUNE kdeeb on airlines: 59 trials (59 ok) → results/tuning/airlines/kdeeb-20261211T144911Z/chosen.json
+- 20261211T145040Z TUNE epb on airlines: 12 trials (12 ok) → results/tuning/airlines/epb-20261211T145040Z/chosen.json
+- 20261211T145114Z TUNE fermat on airlines: 121 trials (121 ok) → results/tuning/airlines/fermat-20261211T145114Z/chosen.json
+- 2026-12-11T19:45:31.532735+00:00 OK   airlines-fdeb-81e91fb7f6 (32s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fdeb.yaml
+- 2026-12-11T19:46:04.111042+00:00 OK   airlines-fermat-d92a8793c9 (16s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml
+- 2026-12-11T19:46:20.403871+00:00 OK   airlines-fermat-vcc-98e10b6de8 (15s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat_vcc.yaml
+- 2026-12-11T19:46:35.488297+00:00 OK   eurosis-fdeb-1d954f90e6 (72s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fdeb.yaml
+- 2026-12-11T19:47:47.923024+00:00 OK   eurosis-fermat-b293afa3a2 (37s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml
+- 2026-12-11T19:48:24.839337+00:00 OK   eurosis-fermat-vcc-c4bf67c266 (37s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat_vcc.yaml
+- EVAL OK airlines (5 methods) → airlines-00eb00cd27
+- EVAL OK eurosis (5 methods) → eurosis-3832fe1545
+- 20261212T155811Z TUNE sepb on airlines: 20 trials (20 ok) → results/tuning/airlines/sepb-20261212T155811Z/chosen.json
+- 20261212T155902Z TUNE cubu on airlines: 36 trials (36 ok) → results/tuning/airlines/cubu-20261212T155902Z/chosen.json
+- 20261212T160031Z TUNE ffteb on airlines: 72 trials (72 ok) → results/tuning/airlines/ffteb-20261212T160031Z/chosen.json
+- 20261212T160350Z TUNE cubu on airlines: 18 trials (54 ok) → results/tuning/airlines/cubu-20261212T160350Z/chosen.json
+- 20261212T160548Z TUNE ffteb on airlines: 32 trials (104 ok) → results/tuning/airlines/ffteb-20261212T160548Z/chosen.json
+- 20261212T160711Z TUNE cubu on airlines: 24 trials (76 ok) → results/tuning/airlines/cubu-20261212T160711Z/chosen.json
+- 2026-12-12T16:22:16.283288+00:00 OK   airlines-cubu-fc60f3d95b (17s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu.yaml
+- 2026-12-12T16:22:33.246095+00:00 OK   airlines-ffteb-397a851bf6 (7s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb.yaml
+- 2026-12-12T16:22:39.841665+00:00 OK   airlines-sepb-1ff5e3ae58 (4s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\sepb.yaml
+- 2026-12-12T16:22:44.344825+00:00 OK   eurosis-cubu-728267a153 (34s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu.yaml
+- 2026-12-12T16:23:18.733804+00:00 OK   eurosis-ffteb-833da7ec04 (17s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb.yaml
+- 2026-12-12T16:23:35.509684+00:00 OK   eurosis-sepb-31c02ae0a4 (7s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\sepb.yaml
+- EVAL OK airlines (5 methods) → airlines-e9e2e39eb8
+- EVAL OK eurosis (5 methods) → eurosis-9b7c2ef081
+- 20261212T195129Z TRADEOFF sepb on airlines: 20 settings (20 ok) → results/tradeoff/airlines/sepb-20261212T195129Z/trials.csv
+- 2026-12-12T19:52:35.679352+00:00 OK   airlines-cubu_default-ac9e03b8f6 (4s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu_default.yaml
+- 2026-12-12T19:52:40.078799+00:00 OK   airlines-ffteb_default-d814186be2 (4s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb_default.yaml
+- 2026-12-12T19:52:43.691325+00:00 OK   eurosis-cubu_default-84502db07d (9s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu_default.yaml
+- 2026-12-12T19:52:52.490098+00:00 OK   eurosis-ffteb_default-82e0ea8100 (8s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb_default.yaml
+- EVAL OK airlines (7 methods) → airlines-0efed5b797
+- EVAL OK eurosis (7 methods) → eurosis-ef46b07df8
+- 20261212T201727Z TRADEOFF epb on airlines: 12 settings (12 ok) → results/tradeoff/airlines/epb-20261212T201727Z/trials.csv
+- 20261212T201805Z TRADEOFF ffteb on airlines: 104 settings (104 ok) → results/tradeoff/airlines/ffteb-20261212T201805Z/trials.csv
+- 20261212T203320Z TRADEOFF cubu on airlines: 29 settings (29 ok) → results/tradeoff/airlines/cubu-20261212T203320Z/trials.csv
+- 20261212T204608Z TRADEOFF fermat on airlines: 121 settings (121 ok) → results/tradeoff/airlines/fermat-20261212T204608Z/trials.csv
+- 20261212T212442Z TRADEOFF sepb on eurosis: 20 settings (20 ok) → results/tradeoff/eurosis/sepb-20261212T212442Z/trials.csv
+- 20261212T212653Z TRADEOFF epb on eurosis: 12 settings (12 ok) → results/tradeoff/eurosis/epb-20261212T212653Z/trials.csv
+- 20261212T212816Z TRADEOFF ffteb on eurosis: 104 settings (104 ok) → results/tradeoff/eurosis/ffteb-20261212T212816Z/trials.csv
+- 20261212T214417Z TRADEOFF cubu on eurosis: 76 settings (75 ok) → results/tradeoff/eurosis/cubu-20261212T214417Z/trials.csv
+- 20261212T224042Z TRADEOFF fermat on eurosis: 121 settings (121 ok) → results/tradeoff/eurosis/fermat-20261212T224042Z/trials.csv
+- 20261213T060020Z TUNE epb on airlines: 12 trials (12 ok) → results/tuning/airlines/epb-20261213T060020Z/chosen.json
+- 20261213T060125Z TUNE sepb on airlines: 20 trials (20 ok) → results/tuning/airlines/sepb-20261213T060125Z/chosen.json
+- EVAL OK airlines (7 methods) → airlines-a5c0351cdd
+- EVAL OK eurosis (7 methods) → eurosis-90403d99fd
+- 20261213T141429Z TUNE fermat on airlines: 121 trials (121 ok) → results/tuning/airlines/fermat-20261213T141429Z/chosen.json
+- 20261213T143940Z TUNE cubu on airlines: 78 trials (77 ok) → results/tuning/airlines/cubu-20261213T143940Z/chosen.json
+- 20261213T145818Z TUNE ffteb on airlines: 104 trials (104 ok) → results/tuning/airlines/ffteb-20261213T145818Z/chosen.json
+- 20261213T150014Z TUNE epb on airlines: 12 trials (12 ok) → results/tuning/airlines/epb-20261213T150014Z/chosen.json
+- 20261213T150049Z TUNE sepb on airlines: 20 trials (20 ok) → results/tuning/airlines/sepb-20261213T150049Z/chosen.json
+- 2026-12-13T15:02:02.410236+00:00 OK   airlines-cubu-7b6f6116a1 (12s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu.yaml
+- 2026-12-13T15:02:15.146904+00:00 OK   airlines-cubu_default-c7073af6e6 (4s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu_default.yaml
+- 2026-12-13T15:02:19.295076+00:00 OK   airlines-epb-f10e940617 (2s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\epb.yaml
+- 2026-12-13T15:02:20.931663+00:00 OK   airlines-fermat-021dd66f88 (16s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml
+- 2026-12-13T15:02:37.040144+00:00 OK   airlines-ffteb-d22e83cd92 (6s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb.yaml
+- 2026-12-13T15:02:42.695202+00:00 OK   airlines-ffteb_default-3522dbce54 (4s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb_default.yaml
+- 2026-12-13T15:02:46.535646+00:00 OK   airlines-sepb-ad4f931496 (2s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\sepb.yaml
+- 20261213T150202Z TRADEOFF sepb on airlines: 20 settings (20 ok) → results/tradeoff/airlines/sepb-20261213T150202Z/trials.csv
+- 2026-12-13T15:02:48.119382+00:00 OK   eurosis-cubu-a93c636002 (42s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu.yaml
+- 2026-12-13T15:03:30.319457+00:00 OK   eurosis-cubu_default-01be8dce52 (14s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu_default.yaml
+- 2026-12-13T15:03:44.790753+00:00 OK   eurosis-epb-ca789f27f4 (6s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\epb.yaml
+- 20261213T150310Z TRADEOFF epb on airlines: 12 settings (12 ok) → results/tradeoff/airlines/epb-20261213T150310Z/trials.csv
+- 2026-12-13T15:03:51.057519+00:00 OK   eurosis-fermat-8ffd04ea49 (48s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml
+- 2026-12-13T15:04:39.427721+00:00 OK   eurosis-ffteb-e880863000 (24s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb.yaml
+- 2026-12-13T15:05:03.230020+00:00 OK   eurosis-ffteb_default-9e38e6d186 (16s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb_default.yaml
+- 2026-12-13T15:05:19.571222+00:00 OK   eurosis-sepb-585fcc207f (8s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\sepb.yaml
+- EVAL OK airlines (7 methods) → airlines-fdce2443d2
+- 20261213T150355Z TRADEOFF ffteb on airlines: 104 settings (104 ok) → results/tradeoff/airlines/ffteb-20261213T150355Z/trials.csv
+- EVAL OK eurosis (7 methods) → eurosis-1f9f091b00
+- 20261213T151314Z TRADEOFF cubu on airlines: 77 settings (77 ok) → results/tradeoff/airlines/cubu-20261213T151314Z/trials.csv
+- 20261213T153857Z TRADEOFF fermat on airlines: 121 settings (121 ok) → results/tradeoff/airlines/fermat-20261213T153857Z/trials.csv
+- 20261213T165300Z TRADEOFF sepb on eurosis: 20 settings (20 ok) → results/tradeoff/eurosis/sepb-20261213T165300Z/trials.csv
+- 20261213T165838Z TRADEOFF epb on eurosis: 12 settings (12 ok) → results/tradeoff/eurosis/epb-20261213T165838Z/trials.csv
+- 20261213T170220Z TRADEOFF ffteb on eurosis: 104 settings (104 ok) → results/tradeoff/eurosis/ffteb-20261213T170220Z/trials.csv
+- 20261213T173729Z TRADEOFF cubu on eurosis: 77 settings (76 ok) → results/tradeoff/eurosis/cubu-20261213T173729Z/trials.csv
+- 20261213T182324Z TRADEOFF fermat on eurosis: 121 settings (121 ok) → results/tradeoff/eurosis/fermat-20261213T182324Z/trials.csv
+- 20261213T201908Z TRADEOFF cubu on eurosis: 1 settings (0 ok) → results/tradeoff/eurosis/cubu-20261213T201908Z/trials.csv
+- EVAL OK airlines (7 methods) → airlines-5fb3b1eef6
+- EVAL OK eurosis (7 methods) → eurosis-944dccbd19
+- 20261214T085409Z TRADEOFF sepb on airlines: 20 settings (20 ok) → results/tradeoff/airlines/sepb-20261214T085409Z/trials.csv
+- 20261214T085452Z TRADEOFF epb on airlines: 12 settings (12 ok) → results/tradeoff/airlines/epb-20261214T085452Z/trials.csv
+- 20261214T085521Z TRADEOFF ffteb on airlines: 104 settings (104 ok) → results/tradeoff/airlines/ffteb-20261214T085521Z/trials.csv
+- 20261214T090141Z TRADEOFF cubu on airlines: 77 settings (77 ok) → results/tradeoff/airlines/cubu-20261214T090141Z/trials.csv
+- 20261214T125914Z TUNE epb on airlines: 12 trials (12 ok) → results/tuning/airlines/epb-20261214T125914Z/chosen.json
+- 20261214T130007Z TUNE sepb on airlines: 20 trials (20 ok) → results/tuning/airlines/sepb-20261214T130007Z/chosen.json
+- 2026-12-14T13:01:37.976404+00:00 OK   airlines-epb-8ea7b122d9 (4s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\epb.yaml
+- 2026-12-14T13:01:42.099842+00:00 OK   airlines-sepb-d1a8311804 (4s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\sepb.yaml
+- 2026-12-14T13:01:45.839054+00:00 OK   eurosis-epb-ea54c819d4 (25s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\epb.yaml
+- 2026-12-14T13:02:11.304337+00:00 OK   eurosis-sepb-31ceb83ddc (24s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\sepb.yaml
+- EVAL OK airlines (7 methods) → airlines-0bee51ec91
+- EVAL OK eurosis (7 methods) → eurosis-202fc3ca15
+- 20261214T133736Z TUNE cubu on airlines: 30 trials (30 ok) → results/tuning/airlines/cubu-20261214T133736Z/chosen.json
+- 2026-12-14T13:38:44.756484+00:00 OK   airlines-cubu-6651594b3e (3s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu.yaml
+- 2026-12-14T13:38:49.452029+00:00 OK   airlines-cubu_default-2043e8d368 (3s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu_default.yaml
+- 2026-12-14T13:38:52.933838+00:00 OK   eurosis-cubu-1bec88f41f (6s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu.yaml
+- 2026-12-14T13:38:59.277832+00:00 OK   eurosis-cubu_default-24f1060fa1 (8s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu_default.yaml
+- EVAL OK airlines (5 methods) → airlines-8d13c03fab
+- EVAL OK eurosis (5 methods) → eurosis-9a44b75c91
+- EVAL OK airlines (4 methods) → airlines-ab4034ed7c
+- EVAL OK eurosis (4 methods) → eurosis-a214f70fcc
+- 2026-12-14T19:18:15.754056+00:00 OK   airlines-fermat-R2-e5288e6996 (9s, 1297 edges) config=experiments\configs\explore\fermat_R2_airlines.yaml
+- 2026-12-14T19:18:25.428999+00:00 OK   eurosis-fermat-R2-7b8e9b46d0 (22s, 6462 edges) config=experiments\configs\explore\fermat_R2_eurosis.yaml
+- 2026-12-14T19:24:12.919154+00:00 OK   airlines-fermat-fullgrid-9b6e9acfea (14s, 1297 edges) config=experiments\configs\explore\fermat_fullgrid_airlines.yaml
+- 2026-12-14T19:24:27.412645+00:00 OK   eurosis-fermat-fullgrid-e247076735 (251s, 6462 edges) config=experiments\configs\explore\fermat_fullgrid_eurosis.yaml
+- 2026-12-14T19:59:48.394668+00:00 OK   airlines-fermat-nomin-588858cb7f (9s, 1297 edges) config=experiments\configs\explore\fermat_nomin_airlines.yaml
+- 2026-12-14T19:59:57.974775+00:00 OK   eurosis-fermat-nomin-c1d80ff9eb (23s, 6462 edges) config=experiments\configs\explore\fermat_nomin_eurosis.yaml
+- 2026-12-14T20:21:40.459433+00:00 OK   explore_diseasome-fermat-diseasome-be986530dd (13s, 2738 edges) config=experiments\configs\explore\fermat_diseasome.yaml
+- 2026-12-14T20:29:46.271408+00:00 OK   airlines-fermat-7ba74ba5e6 (14s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml
+- 2026-12-14T20:30:00.289839+00:00 OK   eurosis-fermat-0297914c90 (40s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml
+- EVAL OK airlines (4 methods) → airlines-fa827d992e
+- EVAL OK eurosis (4 methods) → eurosis-2de8340400
+- 2026-12-14T22:13:16.689031+00:00 OK   airlines-fermat-06bc2ee7f0 (7s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml
+- 2026-12-14T22:13:23.559689+00:00 OK   eurosis-fermat-2792d74cd5 (20s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml
+- EVAL OK airlines (4 methods) → airlines-45b03e4886
+- EVAL OK eurosis (4 methods) → eurosis-9d0e12c589

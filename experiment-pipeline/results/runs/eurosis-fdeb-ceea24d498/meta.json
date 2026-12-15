@@ -1,0 +1,38 @@
+{
+  "exp_id": "eurosis-fdeb-ceea24d498",
+  "config": {
+    "name": "fdeb",
+    "role": "baseline",
+    "dataset": "eurosis.json",
+    "runner": "command",
+    "command": "node baselines/fdeb.js --dataset {dataset} --out {out}",
+    "code": [
+      "baselines/fdeb.js",
+      "baselines/vendor/d3-ForceEdgeBundling.js"
+    ],
+    "params": {}
+  },
+  "config_path": "experiments\\configs\\eurosis\\fdeb.yaml",
+  "explore": false,
+  "key": {
+    "name": "fdeb",
+    "runner": "command",
+    "params": {},
+    "command": "node baselines/fdeb.js --dataset {dataset} --out {out}",
+    "dataset_sha": "460e9cb776c949edfdb723de692d5aa051781a60554f24080663a4f1ca9d09d5",
+    "code:baselines/fdeb.js": "5c2d71c8818ece634ef3f04a4c57bf4a37b38097980a092d01f924c94eb31931",
+    "code:baselines/vendor/d3-ForceEdgeBundling.js": "9fb5e199b2c96d48df511c7a5ac0c25ee2aeedc04be42e6172cb0a22313b4f01"
+  },
+  "git": {
+    "commit": "b2f97ea54d76389624d8b66b4852788e838137ca",
+    "dirty": true
+  },
+  "started_utc": "2026-12-11T08:05:24.557331+00:00",
+  "elapsed_sec": 19.9,
+  "n_edges": 7586,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

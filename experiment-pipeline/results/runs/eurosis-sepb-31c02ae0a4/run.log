@@ -1,0 +1,6 @@
+$ python baselines/sepb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-sepb-31c02ae0a4\edges.json --t 2.0 --rho 2.0
+nodes=1285, edges=7586, t=2.0, rho=2.0
+unique edges=6462: {'spanner': 1842, 'bundled': 4381, 'too_long': 239}
+S-EPB done in 3.0s
+
+

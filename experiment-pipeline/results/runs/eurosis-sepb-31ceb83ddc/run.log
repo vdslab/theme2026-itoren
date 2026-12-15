@@ -1,0 +1,6 @@
+$ python baselines/epb_official.py --method sepb --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-sepb-31ceb83ddc\edges.json --t 2.0 --kappa 2.0
+nodes=1285, edges=6462, method=sepb, kappa=2.0, t=2.0
+sepb: bundled 4381/6462 edges, process_time 2.1s
+done in 20.4s
+
+

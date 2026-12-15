@@ -1,0 +1,11 @@
+# Edge-Path Bundling（Wallinger et al., IEEE TVCG 2022）
+# source: 著者の公式の実装（S-EPB 補足資料 osf.io/t4h6j の Code/Python/epb.py の EPB）。
+#         baselines/fetch_official.sh で external/ に取得し、baselines/epb_official.py から呼ぶ（reports/17）
+# params: airlines で調整した結果、原論文の既定値 t=2（迂回の上限）, κ=2（重みの指数）が選ばれた
+#         （reports/tuning_epb.md）
+name: epb
+role: baseline
+dataset: eurosis.json
+runner: command
+command: python baselines/epb_official.py --method epb --dataset {dataset} --out {out} --t 2.0 --kappa 2.0
+code: [baselines/epb_official.py, baselines/common_io.py, baselines/_shims/nx2ipe/nx2ipe.py, baselines/_shims/cmcrameri/__init__.py, external/sepb_osf/code/epb.py, external/sepb_osf/code/sepb.py, external/sepb_osf/code/abstractBundling.py]

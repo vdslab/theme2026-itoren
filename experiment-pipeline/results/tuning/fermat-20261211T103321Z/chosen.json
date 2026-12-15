@@ -1,0 +1,62 @@
+{
+  "method": "fermat",
+  "dataset": "eurosis.json",
+  "round": 4,
+  "grid": {
+    "rg_rel": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "screen_rel": [
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "eps_rel": [
+      0.1,
+      0.2,
+      0.3,
+      0.6,
+      1.0,
+      1.5,
+      2.0
+    ]
+  },
+  "n_trials": 75,
+  "n_ok": 75,
+  "criterion": "Ink Reduction 最大（overshoot < 0.25 の中で）。VCC_ex は使わない",
+  "chosen": {
+    "eps_rel": 0.1,
+    "method": "fermat",
+    "rg_rel": 2.0,
+    "screen_rel": 0.5,
+    "bound_violations": 3.0,
+    "bulge_vcc_excess": 2.2823622462430793,
+    "code_sha": "cbd15f45087a",
+    "distortion": 1.0976665248529924,
+    "h_check": 0.008305908164864428,
+    "ink_reduction": 0.13936798853455523,
+    "len_outside_frac": 0.008227590669510402,
+    "overshoot": 0.004020066798754254,
+    "run_sec": 26.0,
+    "status": "ok",
+    "vcc_excess": 1.8064856314263116
+  },
+  "fixed": {
+    "grid_rel": 0.25,
+    "rg_mode": "uniform",
+    "exclusion": true,
+    "exclusion_hops": 0,
+    "margin_rel": 1.0,
+    "min_margin_rel": 8.0,
+    "n_samples": 100,
+    "smooth_iters": 8,
+    "smooth_lambda": 0.25
+  }
+}

@@ -1,0 +1,38 @@
+
+== eurosis  (npz labels: ['Straight', 'eurosis-fermat-0297914c90', 'eurosis-cubu-1bec88f41f', 'eurosis-epb-ea54c819d4', 'eurosis-sepb-31ceb83ddc', 'eurosis-fermat-fullgrid-e247076735'])
+method            Ink   Dist   Amb1   SumVCC   Out%
+straight          nan  1.000  0.599    35787    0.0
+fermat(rect)    0.220  1.264  0.801    36963    1.7
+cubu            0.277  1.051  0.738    39126    0.0
+epb             0.268  1.076  0.739    42405    0.0
+sepb            0.245  1.088  0.737    42893    0.0
+fermat(full)    0.220  1.266  0.800    36973    1.7
+  fermat(rect) vs                                  fewer  25.2%  more  36.0%  tie  38.8%  p=1.36e-28
+  fermat(full) vs                                  fewer  25.2%  more  36.0%  tie  38.7%  p=1.15e-28
+  fermat(full) vs eurosis-fermat-0297914c90        fewer   0.0%  more   0.1%  tie  99.9%  p=0.375
+  fermat(rect) vs eurosis-cubu-1bec88f41f          fewer  35.4%  more  28.9%  tie  35.7%  p=9.36e-11
+  fermat(full) vs eurosis-cubu-1bec88f41f          fewer  35.4%  more  28.9%  tie  35.7%  p=1.04e-10
+  fermat(rect) vs eurosis-epb-ea54c819d4           fewer  39.5%  more  25.8%  tie  34.7%  p=7.47e-43
+  fermat(full) vs eurosis-epb-ea54c819d4           fewer  39.5%  more  25.8%  tie  34.7%  p=1.15e-42
+  fermat(rect) vs eurosis-sepb-31ceb83ddc          fewer  42.5%  more  24.1%  tie  33.5%  p=2.62e-74
+  fermat(full) vs eurosis-sepb-31ceb83ddc          fewer  42.4%  more  24.1%  tie  33.5%  p=4.62e-74
+  rect と full で通過数が同じエッジ: 99.9%
+
+== airlines  (npz labels: ['Straight', 'airlines-fermat-7ba74ba5e6', 'airlines-cubu-6651594b3e', 'airlines-epb-8ea7b122d9', 'airlines-sepb-d1a8311804', 'airlines-fermat-fullgrid-9b6e9acfea'])
+method            Ink   Dist   Amb1   SumVCC   Out%
+straight          nan  1.000  0.636    10791    0.0
+fermat(rect)    0.293  1.352  0.822    10763   14.6
+cubu            0.540  1.068  0.797    11144    0.0
+epb             0.434  1.073  0.777    12195    0.0
+sepb            0.430  1.082  0.785    12207    0.0
+fermat(full)    0.294  1.354  0.822    10769   14.6
+  fermat(rect) vs                                  fewer  33.8%  more  38.6%  tie  27.6%  p=0.0502
+  fermat(full) vs                                  fewer  33.8%  more  38.6%  tie  27.5%  p=0.0466
+  fermat(full) vs airlines-fermat-7ba74ba5e6       fewer   0.0%  more   0.2%  tie  99.8%  p=0.5
+  fermat(rect) vs airlines-cubu-6651594b3e         fewer  39.2%  more  35.5%  tie  25.3%  p=0.139
+  fermat(full) vs airlines-cubu-6651594b3e         fewer  39.1%  more  35.6%  tie  25.3%  p=0.157
+  fermat(rect) vs airlines-epb-8ea7b122d9          fewer  49.6%  more  25.8%  tie  24.7%  p=2.86e-23
+  fermat(full) vs airlines-epb-8ea7b122d9          fewer  49.6%  more  25.9%  tie  24.5%  p=6.11e-23
+  fermat(rect) vs airlines-sepb-d1a8311804         fewer  51.3%  more  22.9%  tie  25.8%  p=3.15e-33
+  fermat(full) vs airlines-sepb-d1a8311804         fewer  51.3%  more  23.1%  tie  25.7%  p=1.14e-32
+  rect と full で通過数が同じエッジ: 99.8%

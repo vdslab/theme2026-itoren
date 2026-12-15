@@ -1,0 +1,36 @@
+\section{Measuring Intrusion into Unrelated Nodes}
+\label{sec:metric}
+% 実装: evaluate.py（voronoi_crossing_counts_exact, make_bulge_edges,
+% match_bulge_distortion, voronoi_metrics）。2026-12-14 から標本化せず正確に数え、下界は引かない（reports/16）。
+
+We want to count how often a drawn edge enters the territory of a node it is not
+incident to.
+We define the territory of node $v$ as its Voronoi cell~\cite{aurenhammer1991voronoi}.
+
+\paragraph{Crossing count.}
+For an edge $e=(s,t)$ drawn as curve $\gamma_e$, let $C(e)$ be the set of nodes
+$v\notin\{s,t\}$ whose Voronoi cell $\gamma_e$ intersects.
+We report the \emph{Voronoi cell crossing count}
+\begin{equation}
+  \VCC(e) = |C(e)|,
+  \label{eq:vccex}
+\end{equation}
+for every edge (\cref{fig:vcc}).
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/vcc_map_ours_eurosis}
+  \caption{Our drawing of eurosis with each Voronoi cell coloured by $c(v)$, the number of edges
+    not incident to its node $v$ that cross it (log scale). The sum of $c(v)$ over all nodes is
+    $\sum\VCC$ in \cref{tab:res-eurosis}. Bottom: the region around the cell with the
+    largest $c(v)$.}
+  \label{fig:vcc}
+\end{figure}
+Part of this count cannot be avoided by any drawing of a long edge, but that part depends only on
+the endpoints and is the same for every method, so it cancels in the per-edge comparisons.
+
+\paragraph{Curves outside the layout.}
+Bending edges outward lowers $\VCC$ even without avoiding any node: the cells of nodes on the
+outer boundary of the layout extend without limit, so a curve outside the layout crosses few
+cells.
+We therefore also report the fraction of curve length outside the convex hull of the nodes.

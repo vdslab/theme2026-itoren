@@ -1,0 +1,32 @@
+{
+  "method": "epb",
+  "dataset": "eurosis.json",
+  "grid": {
+    "k": [
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "d": [
+      1.0,
+      2.0,
+      3.0
+    ]
+  },
+  "n_trials": 12,
+  "n_ok": 12,
+  "criterion": "Ambiguity <= 既定値の 4.6517 の中で Ink Reduction 最大",
+  "chosen": {
+    "method": "epb",
+    "k": 2.0,
+    "d": 2.0,
+    "run_sec": 16.4,
+    "ink_reduction": 0.37171787293272884,
+    "distortion": 1.1081125579098077,
+    "overshoot": 0.0,
+    "ambiguity": 4.651675874503103,
+    "status": "ok"
+  },
+  "fixed": null
+}

@@ -1,0 +1,2 @@
+code_sha,decay,iterations,method,pR,status
+60491098de71,0.95,40,cubu,0.15,"fail: numpy.core._exceptions._ArrayMemoryError: Unable to allocate 2.16 GiB for an array with shape (290344779,) and data type float64"

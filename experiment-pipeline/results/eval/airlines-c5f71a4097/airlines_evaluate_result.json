@@ -1,0 +1,149 @@
+{
+  "Straight": {
+    "distortion": 1.0,
+    "ambiguity": 3.21159386782386,
+    "dist_threshold_fractions": {
+      "10": 0.0018772993853325517,
+      "100": 0.019443020184543226,
+      "1000": 0.2567140519638104
+    },
+    "confusion_score_sum": 132235941.52802607,
+    "vcc_bound_mean": 3.9009995240361732,
+    "vcc": 7.774869109947644,
+    "vcc_excess": 3.873869585911471,
+    "vcc_excess_median": 2.0,
+    "vcc_inside": 7.774869109947644,
+    "vcc_outside_share": 0.0,
+    "len_outside_frac": 0.0,
+    "bound_violations": 0,
+    "_h_check": 0.009794918885827952
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-fermat-45afebe9a4\\edges.json": {
+    "ink_reduction": -0.47446077495705286,
+    "ink_pixels_before": 157170,
+    "ink_pixels_after": 231741,
+    "distortion": 1.2034525128132951,
+    "ambiguity": 2.9048964900838223,
+    "node_edge_dist_median": 2000.2103935987197,
+    "node_edge_dist_q1": 1072.8413501200598,
+    "node_edge_dist_q3": 3571.607381759064,
+    "node_edge_dist_min": 0.12845172011157943,
+    "dist_threshold_fractions": {
+      "10": 0.0005638026445612451,
+      "100": 0.008128154792424618,
+      "1000": 0.22832577170486976
+    },
+    "confusion_score_sum": 15868322.805238921,
+    "vcc": 6.447405997144217,
+    "vcc_excess": 2.5464064731080436,
+    "vcc_excess_median": 2.0,
+    "vcc_inside": 4.984293193717278,
+    "vcc_outside_share": 0.22693045917614052,
+    "len_outside_frac": 0.399077856419683,
+    "bound_violations": 0,
+    "_h_check": 0.008563413553816623,
+    "bulge_control": {
+      "amplitude": 0.30773880425840616,
+      "distortion": 1.2034525157436264,
+      "vcc": 8.420752022846264,
+      "vcc_excess": 4.519752498810091,
+      "len_outside_frac": 0.20398694749200502
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-epb-8056d2d3e2\\edges.json": {
+    "ink_reduction": 0.4498059426099128,
+    "ink_pixels_before": 157170,
+    "ink_pixels_after": 86474,
+    "distortion": 1.0825301874138706,
+    "ambiguity": 6.341322608893069,
+    "node_edge_dist_median": 1863.8664164716968,
+    "node_edge_dist_q1": 910.6920964865312,
+    "node_edge_dist_q3": 3524.432953969289,
+    "node_edge_dist_min": 0.010869958680965469,
+    "dist_threshold_fractions": {
+      "10": 0.002371648080926107,
+      "100": 0.02376550712617944,
+      "1000": 0.2751459043619123
+    },
+    "confusion_score_sum": 171027935.54396957,
+    "vcc": 8.831984769157543,
+    "vcc_excess": 4.930985245121371,
+    "vcc_excess_median": 3.0,
+    "vcc_inside": 8.831984769157543,
+    "vcc_outside_share": 0.0,
+    "len_outside_frac": 0.0,
+    "bound_violations": 0,
+    "_h_check": 0.01169433067471437,
+    "bulge_control": {
+      "amplitude": 0.18840305041521788,
+      "distortion": 1.0825301855536207,
+      "vcc": 8.286054259876249,
+      "vcc_excess": 4.385054735840076,
+      "len_outside_frac": 0.06600978600999281
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-fdeb-d5ce298620\\edges.json": {
+    "ink_reduction": 0.5086785009861933,
+    "ink_pixels_before": 157170,
+    "ink_pixels_after": 77221,
+    "distortion": 1.5929499532257156,
+    "ambiguity": 8.478528922077707,
+    "node_edge_dist_median": 1604.321145152958,
+    "node_edge_dist_q1": 803.5465780896168,
+    "node_edge_dist_q3": 3367.3979274785856,
+    "node_edge_dist_min": 0.0024534179143236115,
+    "dist_threshold_fractions": {
+      "10": 0.0026882763776905744,
+      "100": 0.026114684811851294,
+      "1000": 0.3130943164199349
+    },
+    "confusion_score_sum": 156700832.47825807,
+    "vcc": 10.396001903855307,
+    "vcc_excess": 6.495002379819134,
+    "vcc_excess_median": 6.0,
+    "vcc_inside": 10.396001903855307,
+    "vcc_outside_share": 0.0,
+    "len_outside_frac": 0.0,
+    "bound_violations": 0,
+    "_h_check": 0.009156670634557385,
+    "bulge_control": {
+      "amplitude": 0.5838841060176492,
+      "distortion": 1.59294996038966,
+      "vcc": 8.906711089957163,
+      "vcc_excess": 5.00571156592099,
+      "len_outside_frac": 0.40419471785889693
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-kdeeb-691c87b2cc\\edges.json": {
+    "ink_reduction": 0.8593497486797734,
+    "ink_pixels_before": 157170,
+    "ink_pixels_after": 22106,
+    "distortion": 1.6162935879563907,
+    "ambiguity": 38.650977385971636,
+    "node_edge_dist_median": 1680.9636622289645,
+    "node_edge_dist_q1": 808.4154129809749,
+    "node_edge_dist_q3": 3425.4207000655106,
+    "node_edge_dist_min": 0.036797678199021355,
+    "dist_threshold_fractions": {
+      "10": 0.0016219539847160457,
+      "100": 0.02839440854855546,
+      "1000": 0.30902513211571025
+    },
+    "confusion_score_sum": 83305456.5338494,
+    "vcc": 12.01189909566873,
+    "vcc_excess": 8.110899571632556,
+    "vcc_excess_median": 7.0,
+    "vcc_inside": 12.009519276534983,
+    "vcc_outside_share": 0.00019812180528588907,
+    "len_outside_frac": 0.001307862475045014,
+    "bound_violations": 0,
+    "_h_check": 0.0032491976066886252,
+    "bulge_control": {
+      "amplitude": 0.5985774984583259,
+      "distortion": 1.6162935885028937,
+      "vcc": 8.930033317467872,
+      "vcc_excess": 5.029033793431699,
+      "len_outside_frac": 0.41201845118288233
+    }
+  }
+}

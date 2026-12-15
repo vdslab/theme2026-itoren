@@ -1,0 +1,19 @@
+$ python baselines/cubu.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-cubu_default-84502db07d\edges.json --pR 0.05 --decay 0.9 --iterations 15 --image 1024 --seed 0
+nodes=1285, edges=7586, pR=0.05, iterations=15, decay=0.9, image=1024
+iter 1/15: pR=0.05, sites=72445 (0.2s)
+iter 2/15: pR=0.045, sites=72445 (0.5s)
+iter 3/15: pR=0.0405, sites=72445 (1.1s)
+iter 4/15: pR=0.03645, sites=144458 (1.3s)
+iter 5/15: pR=0.03281, sites=144458 (1.6s)
+iter 6/15: pR=0.02952, sites=144458 (2.2s)
+iter 7/15: pR=0.02657, sites=204572 (2.5s)
+iter 8/15: pR=0.02391, sites=204572 (2.7s)
+iter 9/15: pR=0.02152, sites=204572 (3.3s)
+iter 10/15: pR=0.01937, sites=224399 (3.6s)
+iter 11/15: pR=0.01743, sites=224399 (3.9s)
+iter 12/15: pR=0.01569, sites=224399 (4.5s)
+iter 13/15: pR=0.01412, sites=202457 (4.8s)
+iter 14/15: pR=0.01271, sites=202457 (5.0s)
+iter 15/15: pR=0.01144, sites=202457 (5.6s)
+
+

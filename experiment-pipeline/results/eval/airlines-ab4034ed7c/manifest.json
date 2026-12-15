@@ -1,0 +1,30 @@
+{
+  "dataset": "airlines.json",
+  "label": "airlines_",
+  "methods": [
+    {
+      "exp_id": "airlines-fermat-021dd66f88",
+      "name": "fermat",
+      "role": "proposed",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-fermat-021dd66f88\\edges.json"
+    },
+    {
+      "exp_id": "airlines-cubu-6651594b3e",
+      "name": "cubu",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-cubu-6651594b3e\\edges.json"
+    },
+    {
+      "exp_id": "airlines-epb-8ea7b122d9",
+      "name": "epb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-epb-8ea7b122d9\\edges.json"
+    },
+    {
+      "exp_id": "airlines-sepb-d1a8311804",
+      "name": "sepb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-sepb-d1a8311804\\edges.json"
+    }
+  ]
+}

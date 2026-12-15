@@ -1,0 +1,258 @@
+config 14 件のうち未実行 14 件
+  - airlines-cubu-7b6f6116a1  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu.yaml)
+  - airlines-cubu_default-c7073af6e6  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu_default.yaml)
+  - airlines-epb-f10e940617  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\epb.yaml)
+  - airlines-fermat-021dd66f88  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml)
+  - airlines-ffteb-d22e83cd92  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb.yaml)
+  - airlines-ffteb_default-3522dbce54  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb_default.yaml)
+  - airlines-sepb-ad4f931496  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\sepb.yaml)
+  - eurosis-cubu-a93c636002  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu.yaml)
+  - eurosis-cubu_default-01be8dce52  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu_default.yaml)
+  - eurosis-epb-ca789f27f4  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\epb.yaml)
+  - eurosis-fermat-8ffd04ea49  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml)
+  - eurosis-ffteb-e880863000  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb.yaml)
+  - eurosis-ffteb_default-9e38e6d186  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb_default.yaml)
+  - eurosis-sepb-585fcc207f  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\sepb.yaml)
+[run] airlines-cubu-7b6f6116a1  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu.yaml)
+$ python baselines/cubu.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-cubu-7b6f6116a1\edges.json --pR 0.12 --decay 0.9 --iterations 30 --image 1024 --seed 0
+nodes=235, edges=1297, pR=0.12, iterations=30, decay=0.9, image=1024
+iter 1/30: pR=0.12, sites=33754 (0.2s)
+iter 2/30: pR=0.108, sites=33754 (0.3s)
+iter 3/30: pR=0.0972, sites=33754 (0.5s)
+iter 4/30: pR=0.08748, sites=101548 (0.6s)
+iter 5/30: pR=0.07873, sites=101548 (0.8s)
+iter 6/30: pR=0.07086, sites=101548 (1.1s)
+iter 7/30: pR=0.06377, sites=278661 (1.3s)
+iter 8/30: pR=0.0574, sites=278661 (1.5s)
+iter 9/30: pR=0.05166, sites=278661 (1.9s)
+iter 10/30: pR=0.04649, sites=553675 (2.2s)
+iter 11/30: pR=0.04184, sites=553675 (2.5s)
+iter 12/30: pR=0.03766, sites=553675 (3.2s)
+iter 13/30: pR=0.03389, sites=803928 (3.6s)
+iter 14/30: pR=0.0305, sites=803928 (4.2s)
+iter 15/30: pR=0.02745, sites=803928 (4.9s)
+iter 16/30: pR=0.02471, sites=871310 (5.4s)
+iter 17/30: pR=0.02224, sites=871310 (5.8s)
+iter 18/30: pR=0.02001, sites=871310 (6.5s)
+iter 19/30: pR=0.01801, sites=707588 (6.9s)
+iter 20/30: pR=0.01621, sites=707588 (7.3s)
+iter 21/30: pR=0.01459, sites=707588 (7.8s)
+iter 22/30: pR=0.01313, sites=442837 (8.1s)
+iter 23/30: pR=0.01182, sites=442837 (8.4s)
+iter 24/30: pR=0.01064, sites=442837 (8.9s)
+iter 25/30: pR=0.009572, sites=226688 (9.1s)
+iter 26/30: pR=0.008615, sites=226688 (9.3s)
+iter 27/30: pR=0.007753, sites=226688 (9.7s)
+iter 28/30: pR=0.006978, sites=112768 (9.8s)
+iter 29/30: pR=0.00628, sites=112768 (10.1s)
+iter 30/30: pR=0.005652, sites=112768 (10.4s)
+
+
+[done] airlines-cubu-7b6f6116a1 (12s)
+[run] airlines-cubu_default-c7073af6e6  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu_default.yaml)
+$ python baselines/cubu.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-cubu_default-c7073af6e6\edges.json --pR 0.05 --decay 0.9 --iterations 15 --image 1024 --seed 0
+nodes=235, edges=1297, pR=0.05, iterations=15, decay=0.9, image=1024
+iter 1/15: pR=0.05, sites=33754 (0.1s)
+iter 2/15: pR=0.045, sites=33754 (0.2s)
+iter 3/15: pR=0.0405, sites=33754 (0.4s)
+iter 4/15: pR=0.03645, sites=61560 (0.5s)
+iter 5/15: pR=0.03281, sites=61560 (0.7s)
+iter 6/15: pR=0.02952, sites=61560 (0.9s)
+iter 7/15: pR=0.02657, sites=89176 (1.0s)
+iter 8/15: pR=0.02391, sites=89176 (1.1s)
+iter 9/15: pR=0.02152, sites=89176 (1.4s)
+iter 10/15: pR=0.01937, sites=97171 (1.5s)
+iter 11/15: pR=0.01743, sites=97171 (1.6s)
+iter 12/15: pR=0.01569, sites=97171 (1.8s)
+iter 13/15: pR=0.01412, sites=84693 (1.9s)
+iter 14/15: pR=0.01271, sites=84693 (2.1s)
+iter 15/15: pR=0.01144, sites=84693 (2.3s)
+
+
+[done] airlines-cubu_default-c7073af6e6 (4s)
+[run] airlines-epb-f10e940617  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\epb.yaml)
+$ python baselines/epb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-epb-f10e940617\edges.json --k 2.0 --d 2.0
+nodes=235, edges=1297, k=2.0, d=2.0
+unique edges=1297: {'bundled': 1005, 'too_long': 15, 'no_path': 34, 'locked': 243}
+EPB done in 0.4s
+
+
+[done] airlines-epb-f10e940617 (2s)
+[run] airlines-fermat-021dd66f88  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml)
+   d_nn = 188.1px → r_g = 12038.06px, ε = 56.4px, 遮蔽長 = 38px, grid = 47.0px (277×277)
+   n: min=1.000 median=1.000 max=328.7
+   除外集合の平均サイズ: 2.0 ノード/エッジ
+   1000/1297 edges  (12s)
+   1297 edges in 13.3s  (窓の中央値 12099 セル)
+   窓の縁に触れた経路: 0.0%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 18.512%
+[done] airlines-fermat-021dd66f88 (16s)
+[run] airlines-ffteb-d22e83cd92  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb.yaml)
+$ python baselines/ffteb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-ffteb-d22e83cd92\edges.json --h0 0.15 --decay 0.7 --step-rel 0.5 --iterations 15 --smooth 0.5 --image 1000
+nodes=235, edges=1297, h0=0.15, decay=0.7, iterations=15, step_rel=0.5, smooth=0.5, image=1000
+iter 1/15: h=0.15, points=107644 (0.2s)
+iter 2/15: h=0.105, points=164621 (0.4s)
+iter 3/15: h=0.0735, points=229958 (0.6s)
+iter 4/15: h=0.05145, points=288099 (0.9s)
+iter 5/15: h=0.03601, points=342210 (1.1s)
+iter 6/15: h=0.02521, points=372599 (1.4s)
+iter 7/15: h=0.01765, points=369319 (1.6s)
+iter 8/15: h=0.01235, points=325454 (1.9s)
+iter 9/15: h=0.008647, points=280885 (2.1s)
+iter 10/15: h=0.006053, points=237151 (2.2s)
+iter 11/15: h=0.004237, points=205170 (2.5s)
+iter 12/15: h=0.002966, points=193094 (2.8s)
+iter 13/15: h=0.002076, points=189429 (3.2s)
+iter 14/15: h=0.001453, points=187329 (3.5s)
+iter 15/15: h=0.001017, points=185318 (3.8s)
+
+
+[done] airlines-ffteb-d22e83cd92 (6s)
+[run] airlines-ffteb_default-3522dbce54  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb_default.yaml)
+$ python baselines/ffteb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-ffteb_default-3522dbce54\edges.json --h0 0.1 --decay 0.7 --step-rel 0.5 --iterations 10 --smooth 0.5 --image 1000
+nodes=235, edges=1297, h0=0.1, decay=0.7, iterations=10, step_rel=0.5, smooth=0.5, image=1000
+iter 1/10: h=0.1, points=107644 (0.2s)
+iter 2/10: h=0.07, points=146110 (0.4s)
+iter 3/10: h=0.049, points=194698 (0.6s)
+iter 4/10: h=0.0343, points=236539 (0.8s)
+iter 5/10: h=0.02401, points=277186 (1.1s)
+iter 6/10: h=0.01681, points=284852 (1.3s)
+iter 7/10: h=0.01176, points=269904 (1.6s)
+iter 8/10: h=0.008235, points=239037 (1.7s)
+iter 9/10: h=0.005765, points=207284 (2.0s)
+iter 10/10: h=0.004035, points=183876 (2.1s)
+
+
+[done] airlines-ffteb_default-3522dbce54 (4s)
+[run] airlines-sepb-ad4f931496  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\sepb.yaml)
+$ python baselines/sepb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-sepb-ad4f931496\edges.json --t 2.0 --rho 2.0
+nodes=235, edges=1297, t=2.0, rho=2.0
+unique edges=1297: {'spanner': 295, 'bundled': 982, 'too_long': 20}
+S-EPB done in 0.3s
+
+
+[done] airlines-sepb-ad4f931496 (2s)
+[run] eurosis-cubu-a93c636002  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu.yaml)
+$ python baselines/cubu.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-cubu-a93c636002\edges.json --pR 0.12 --decay 0.9 --iterations 30 --image 1024 --seed 0
+nodes=1285, edges=6462, pR=0.12, iterations=30, decay=0.9, image=1024
+iter 1/30: pR=0.12, sites=64113 (0.3s)
+iter 2/30: pR=0.108, sites=64113 (0.6s)
+iter 3/30: pR=0.0972, sites=64113 (1.3s)
+iter 4/30: pR=0.08748, sites=249742 (1.7s)
+iter 5/30: pR=0.07873, sites=249742 (2.1s)
+iter 6/30: pR=0.07086, sites=249742 (3.6s)
+iter 7/30: pR=0.06377, sites=659868 (4.3s)
+iter 8/30: pR=0.0574, sites=659868 (5.1s)
+iter 9/30: pR=0.05166, sites=659868 (6.5s)
+iter 10/30: pR=0.04649, sites=1282219 (7.5s)
+iter 11/30: pR=0.04184, sites=1282219 (8.6s)
+iter 12/30: pR=0.03766, sites=1282219 (10.5s)
+iter 13/30: pR=0.03389, sites=1842528 (11.9s)
+iter 14/30: pR=0.0305, sites=1842528 (13.2s)
+iter 15/30: pR=0.02745, sites=1842528 (15.3s)
+iter 16/30: pR=0.02471, sites=1978943 (16.7s)
+iter 17/30: pR=0.02224, sites=1978943 (18.1s)
+iter 18/30: pR=0.02001, sites=1978943 (20.3s)
+iter 19/30: pR=0.01801, sites=1592675 (21.2s)
+iter 20/30: pR=0.01621, sites=1592675 (22.6s)
+iter 21/30: pR=0.01459, sites=1592675 (25.5s)
+iter 22/30: pR=0.01313, sites=1012014 (26.6s)
+iter 23/30: pR=0.01182, sites=1012014 (27.6s)
+iter 24/30: pR=0.01064, sites=1012014 (29.7s)
+iter 25/30: pR=0.009572, sites=555949 (30.5s)
+iter 26/30: pR=0.008615, sites=555949 (31.3s)
+iter 27/30: pR=0.007753, sites=555949 (33.1s)
+iter 28/30: pR=0.006978, sites=319329 (33.8s)
+iter 29/30: pR=0.00628, sites=319329 (34.5s)
+iter 30/30: pR=0.005652, sites=319329 (36.0s)
+
+
+[done] eurosis-cubu-a93c636002 (42s)
+[run] eurosis-cubu_default-01be8dce52  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu_default.yaml)
+$ python baselines/cubu.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-cubu_default-01be8dce52\edges.json --pR 0.05 --decay 0.9 --iterations 15 --image 1024 --seed 0
+nodes=1285, edges=6462, pR=0.05, iterations=15, decay=0.9, image=1024
+iter 1/15: pR=0.05, sites=64113 (0.3s)
+iter 2/15: pR=0.045, sites=64113 (0.6s)
+iter 3/15: pR=0.0405, sites=64113 (1.2s)
+iter 4/15: pR=0.03645, sites=127476 (1.5s)
+iter 5/15: pR=0.03281, sites=127476 (1.8s)
+iter 6/15: pR=0.02952, sites=127476 (2.9s)
+iter 7/15: pR=0.02657, sites=181079 (3.5s)
+iter 8/15: pR=0.02391, sites=181079 (4.2s)
+iter 9/15: pR=0.02152, sites=181079 (5.9s)
+iter 10/15: pR=0.01937, sites=199015 (6.4s)
+iter 11/15: pR=0.01743, sites=199015 (6.8s)
+iter 12/15: pR=0.01569, sites=199015 (8.0s)
+iter 13/15: pR=0.01412, sites=178898 (8.3s)
+iter 14/15: pR=0.01271, sites=178898 (8.8s)
+iter 15/15: pR=0.01144, sites=178898 (9.8s)
+
+
+[done] eurosis-cubu_default-01be8dce52 (14s)
+[run] eurosis-epb-ca789f27f4  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\epb.yaml)
+$ python baselines/epb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-epb-ca789f27f4\edges.json --k 2.0 --d 2.0
+nodes=1285, edges=6462, k=2.0, d=2.0
+unique edges=6462: {'bundled': 4684, 'too_long': 38, 'no_path': 237, 'locked': 1503}
+EPB done in 2.4s
+
+
+[done] eurosis-epb-ca789f27f4 (6s)
+[run] eurosis-fermat-8ffd04ea49  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml)
+   d_nn = 86.0px → r_g = 5503.93px, ε = 25.8px, 遮蔽長 = 17px, grid = 21.5px (605×605)
+   n: min=1.000 median=1.000 max=240.7
+   除外集合の平均サイズ: 2.0 ノード/エッジ
+   1000/6462 edges  (12s)
+   2000/6462 edges  (16s)
+   3000/6462 edges  (21s)
+   4000/6462 edges  (26s)
+   5000/6462 edges  (32s)
+   6000/6462 edges  (41s)
+   6462 edges in 42.2s  (窓の中央値 7138 セル)
+   窓の縁に触れた経路: 0.0%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 8.961%
+[done] eurosis-fermat-8ffd04ea49 (48s)
+[run] eurosis-ffteb-e880863000  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb.yaml)
+$ python baselines/ffteb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-ffteb-e880863000\edges.json --h0 0.15 --decay 0.7 --step-rel 0.5 --iterations 15 --smooth 0.5 --image 1000
+nodes=1285, edges=6462, h0=0.15, decay=0.7, iterations=15, step_rel=0.5, smooth=0.5, image=1000
+iter 1/15: h=0.15, points=197236 (0.6s)
+iter 2/15: h=0.105, points=515558 (1.1s)
+iter 3/15: h=0.0735, points=932971 (1.8s)
+iter 4/15: h=0.05145, points=1191660 (3.3s)
+iter 5/15: h=0.03601, points=1463905 (5.0s)
+iter 6/15: h=0.02521, points=1460654 (6.6s)
+iter 7/15: h=0.01765, points=1401806 (8.3s)
+iter 8/15: h=0.01235, points=1226401 (9.7s)
+iter 9/15: h=0.008647, points=1024227 (11.0s)
+iter 10/15: h=0.006053, points=851331 (12.2s)
+iter 11/15: h=0.004237, points=726505 (13.2s)
+iter 12/15: h=0.002966, points=682675 (14.3s)
+iter 13/15: h=0.002076, points=666938 (15.4s)
+iter 14/15: h=0.001453, points=655290 (16.4s)
+iter 15/15: h=0.001017, points=643478 (17.4s)
+
+
+[done] eurosis-ffteb-e880863000 (24s)
+[run] eurosis-ffteb_default-9e38e6d186  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb_default.yaml)
+$ python baselines/ffteb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-ffteb_default-9e38e6d186\edges.json --h0 0.1 --decay 0.7 --step-rel 0.5 --iterations 10 --smooth 0.5 --image 1000
+nodes=1285, edges=6462, h0=0.1, decay=0.7, iterations=10, step_rel=0.5, smooth=0.5, image=1000
+iter 1/10: h=0.1, points=197236 (0.5s)
+iter 2/10: h=0.07, points=411049 (1.0s)
+iter 3/10: h=0.049, points=648496 (1.6s)
+iter 4/10: h=0.0343, points=807761 (2.6s)
+iter 5/10: h=0.02401, points=927508 (3.9s)
+iter 6/10: h=0.01681, points=906890 (5.2s)
+iter 7/10: h=0.01176, points=829823 (6.4s)
+iter 8/10: h=0.008235, points=715803 (7.6s)
+iter 9/10: h=0.005765, points=607850 (8.7s)
+iter 10/10: h=0.004035, points=528496 (9.8s)
+
+
+[done] eurosis-ffteb_default-9e38e6d186 (16s)
+[run] eurosis-sepb-585fcc207f  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\sepb.yaml)
+$ python baselines/sepb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-sepb-585fcc207f\edges.json --t 2.0 --rho 2.0
+nodes=1285, edges=6462, t=2.0, rho=2.0
+unique edges=6462: {'spanner': 1842, 'bundled': 4381, 'too_long': 239}
+S-EPB done in 2.5s
+
+
+[done] eurosis-sepb-585fcc207f (8s)

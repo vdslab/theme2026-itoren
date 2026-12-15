@@ -1,0 +1,37 @@
+{
+  "method": "cubu",
+  "dataset": "airlines.json",
+  "round": 1,
+  "grid": {
+    "pR": [
+      0.02,
+      0.03,
+      0.05,
+      0.08,
+      0.1,
+      0.12
+    ],
+    "iterations": [
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      30.0
+    ]
+  },
+  "n_trials": 30,
+  "n_ok": 30,
+  "criterion": "Ink Reduction 最大（overshoot < 0.25 の中で）",
+  "chosen": {
+    "iterations": 20.0,
+    "method": "cubu",
+    "pR": 0.03,
+    "code_sha": "707b26ce33f3",
+    "distortion": 1.0682569552257055,
+    "ink_reduction": 0.5420596664214421,
+    "overshoot": 0.0,
+    "run_sec": 2.6,
+    "status": "ok"
+  },
+  "fixed": null
+}

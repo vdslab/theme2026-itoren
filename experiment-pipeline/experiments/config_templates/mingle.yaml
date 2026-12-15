@@ -1,0 +1,10 @@
+# ベースラインの雛形。動くようになったら configs/<dataset>/ にコピーし、TODO を埋める。
+# 外部実装は {dataset}（入力 JSON）と {out}（evaluate.py 形式の出力 JSON）を受け取るラッパーを書いて呼ぶ。
+# 原論文の推奨パラメータを使い、出典を書くこと。
+name: mingle
+role: baseline
+dataset: eurosis.json
+runner: command
+command: python baselines/run_mingle.py --dataset {dataset} --out {out}   # TODO
+# source: <原論文 / 実装のURL / コミット>
+# params: <原論文の推奨値と、その記載箇所>

@@ -1,0 +1,48 @@
+{
+  "exp_id": "eurosis-epb-ea54c819d4",
+  "config": {
+    "name": "epb",
+    "role": "baseline",
+    "dataset": "eurosis.json",
+    "runner": "command",
+    "command": "python baselines/epb_official.py --method epb --dataset {dataset} --out {out} --t 2.0 --kappa 2.0",
+    "code": [
+      "baselines/epb_official.py",
+      "baselines/common_io.py",
+      "baselines/_shims/nx2ipe/nx2ipe.py",
+      "baselines/_shims/cmcrameri/__init__.py",
+      "external/sepb_osf/code/epb.py",
+      "external/sepb_osf/code/sepb.py",
+      "external/sepb_osf/code/abstractBundling.py"
+    ],
+    "params": {}
+  },
+  "config_path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\experiments\\configs\\eurosis\\epb.yaml",
+  "explore": false,
+  "key": {
+    "name": "epb",
+    "runner": "command",
+    "params": {},
+    "command": "python baselines/epb_official.py --method epb --dataset {dataset} --out {out} --t 2.0 --kappa 2.0",
+    "dataset_sha": "f332bc56d2108bc993c5f5141e8097728234f14c608ed7e09231fddf9075c42a",
+    "code:baselines/epb_official.py": "73ca12d74fde81340d10425834d5cc2dca3217725d36fbb05f685c6027e24e06",
+    "code:baselines/common_io.py": "1c409271e66640742ecf40620cd03ac0fa5cf8ec242ce26cfd73d948972d6988",
+    "code:baselines/_shims/nx2ipe/nx2ipe.py": "3ec173c603f3e96f616411068b0cda3212f96efdd2ceb7ea3b6d567572f30bdc",
+    "code:baselines/_shims/cmcrameri/__init__.py": "f0069184fdfb5c9bb8bb5a48b9007bdfdd39571dbdce4415ba8ea0437e65b59a",
+    "code:external/sepb_osf/code/epb.py": "afbf4d7cc515a78743dc8c8d3dedc656ad100f9fb599b0b33f18dfd89a364783",
+    "code:external/sepb_osf/code/sepb.py": "ed1c144052a88c424614ff980d825e9471eb64ff38102225cb9028f710b4948a",
+    "code:external/sepb_osf/code/abstractBundling.py": "75b80c6bac159a335dbb703af81457e3122740fdc7d2ba5faba0baf616b88f8e"
+  },
+  "git": {
+    "commit": "08baf925693d6a1a164a47d802b1e788e71db303",
+    "dirty": true
+  },
+  "started_utc": "2026-12-14T13:01:45.839054+00:00",
+  "elapsed_sec": 25.4,
+  "n_edges": 6462,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "exp_id": "eurosis-epb-50831894b9",
+  "config": {
+    "name": "epb",
+    "role": "baseline",
+    "dataset": "eurosis.json",
+    "runner": "command",
+    "command": "python baselines/epb.py --dataset {dataset} --out {out} --k 2.0 --d 2.0",
+    "code": [
+      "baselines/epb.py",
+      "baselines/common_io.py"
+    ],
+    "params": {}
+  },
+  "config_path": "experiments\\configs\\eurosis\\epb.yaml",
+  "explore": false,
+  "key": {
+    "name": "epb",
+    "runner": "command",
+    "params": {},
+    "command": "python baselines/epb.py --dataset {dataset} --out {out} --k 2.0 --d 2.0",
+    "dataset_sha": "460e9cb776c949edfdb723de692d5aa051781a60554f24080663a4f1ca9d09d5",
+    "code:baselines/epb.py": "ae6562ffe7e6fef651bcbd4179698b36faea4e42e48a6828197738d57fa6c47c",
+    "code:baselines/common_io.py": "1c409271e66640742ecf40620cd03ac0fa5cf8ec242ce26cfd73d948972d6988"
+  },
+  "git": {
+    "commit": "b2f97ea54d76389624d8b66b4852788e838137ca",
+    "dirty": true
+  },
+  "started_utc": "2026-12-11T08:04:51.459423+00:00",
+  "elapsed_sec": 10.5,
+  "n_edges": 7586,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

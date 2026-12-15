@@ -1,0 +1,11 @@
+# CUBu（van der Zwan, Codreanu & Telea, IEEE TVCG 2016）
+# source: 著者の公式の実装 https://github.com/AlexTelea/CUBu（6b7a073）。GUI を使わない起動部分を足して
+#         CUDA 11.8 でビルドし、WSL の GPU で動かす（baselines/cubu_official.py、reports/17）
+# params: airlines で調整（reports/tuning_cubu.md）。pR=0.03（核の初期半径、画像に対する比）、反復 20。
+#         画像 1024 px。ほかは公式 GUI の既定値（移流 0.5、平滑化 0.2、標本間隔 15 px、移動の上限 0.2）
+name: cubu
+role: baseline
+dataset: airlines.json
+runner: command
+command: python baselines/cubu_official.py --dataset {dataset} --out {out} --pR 0.03 --iterations 20 --image 1024
+code: [baselines/cubu_official.py, baselines/common_io.py, baselines/cubu_official/cubu_batch.cpp, baselines/cubu_official/Dockerfile, external/cubu/cpubundling.cpp, external/cubu/gpubundling.cu, external/cubu/gdrawing.cpp, external/cubu/polyline.cpp]

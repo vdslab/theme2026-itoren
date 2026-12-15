@@ -1,0 +1,31 @@
+Loading eurosis.json...
+Loading results/runs/eurosis-fermat-8ffd04ea49/edges.json (results\runs\eurosis-fermat-8ffd04ea49\edges.json)...
+Loading results/runs/eurosis-fermat-R2-7b8e9b46d0/edges.json (results\runs\eurosis-fermat-R2-7b8e9b46d0\edges.json)...
+避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: 3.385
+Evaluating Straight (baseline)...
+Evaluating results/runs/eurosis-fermat-8ffd04ea49/edges.json...
+Evaluating results/runs/eurosis-fermat-R2-7b8e9b46d0/edges.json...
+
+=== Summary ===
+File                         InkReduction  Distortion  Ambiguity     Dist(min)       <=10      <=100     <=1000   Confusion(sum)
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                               --      1.0000     2.5727       3467.50      0.04%      0.50%      9.86%         1.21e+08
+results/runs/eurosis-fermat-8ffd04ea49/edges.json       18.95%      1.2658     4.1468         14.15      0.00%      0.33%     10.14%         0.00e+00
+results/runs/eurosis-fermat-R2-7b8e9b46d0/edges.json      -72.88%      1.5134     2.6421          0.00      0.01%      0.38%     10.36%         7.21e+07
+
+=== ボロノイ領域通過数 (エッジ1本あたり、正確に数えた値) ===
+File                              VCC   ratio     Bulge           判定  OutLen%     下界違反        p値
+------------------------------------------------------------------------------------------------
+Straight                        5.538   1.000        --         (基準)    0.00%        0        --
+results/runs/eurosis-fermat-8ffd04ea49/edges.json    5.722   1.033     6.688      ◯ 膨らみ以上    1.70%        0  3.72e-28
+results/runs/eurosis-fermat-R2-7b8e9b46d0/edges.json    6.119   1.105     7.784      ◯ 膨らみ以上   15.33%        0  4.97e-25
+ratio: 直線描画の通過数に対する比（1未満なら直線より良い）
+OutLen%: 曲線長のうちノード群の凸包の外にある割合
+下界違反: ドロネー下界を下回ったエッジ数。正確に数えているので 0 でなければ数え方の誤り
+p値: 直線描画に対するエッジ単位の通過数の差（Wilcoxon符号付き順位検定・両側）
+
+<scratch>\eurosis_evaluate_result.json に保存しました。
+<scratch>\eurosis_per_edge_vcc.npz に保存しました。
+<scratch>\eurosis_evaluate_ecdf.png に保存しました。
+<scratch>\eurosis_evaluate_boxplot.png に保存しました。
+<scratch>\eurosis_evaluate_vcc_boxplot.png に保存しました。

@@ -1,0 +1,5 @@
+$ node baselines/fdeb.js --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-fdeb-ada2b94b29\edges.json
+nodes=235, edges=2101, node v24.18.0
+FDEB done in 6.5s
+
+

@@ -1,0 +1,6 @@
+$ python baselines/cubu_official.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-cubu-1bec88f41f\edges.json --pR 0.03 --iterations 20 --image 1024
+nodes=1285, edges=6462, pR=0.03, iterations=20, image=1024
+['Read: 6462 edges, 12924 control points', 'Total time (GPU): 49.447msecs, iter avg time: 2.47235 msecs, #iters: 20, kernel: 30.72 avg #points: 59924', 'params: fbo=1024 h=30.72 niter=20 eps=0.5 lambda=0.2 liter=1 spl=15 smooth_kernel=0.05 jitter=0.25 max_displacement=0.2 relaxation=0']
+done in 3.3s
+
+

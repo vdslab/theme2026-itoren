@@ -1,0 +1,63 @@
+{
+  "Straight": {
+    "distortion": 1.0,
+    "ambiguity": 2.6457516213898176,
+    "dist_threshold_fractions": {
+      "10": 0.00038529358035138363,
+      "100": 0.004746097695245724,
+      "1000": 0.09640805693056845
+    },
+    "confusion_score_sum": 591340542.5453452
+  },
+  "results/eurosis_gravity_eb_step856_scaled_result.json": {
+    "ink_reduction": -0.13517819675135478,
+    "ink_pixels_before": 267373,
+    "ink_pixels_after": 303516,
+    "distortion": 1.1385926199460186,
+    "ambiguity": 2.613937551662534,
+    "node_edge_dist_median": 3487.0187901362015,
+    "node_edge_dist_q1": 2097.0581183247555,
+    "node_edge_dist_q3": 5003.905866272589,
+    "node_edge_dist_min": 0.0027522398729633714,
+    "dist_threshold_fractions": {
+      "10": 0.00036936811236352643,
+      "100": 0.004437451851145575,
+      "1000": 0.09693729619253912
+    },
+    "confusion_score_sum": 505919763.54149497
+  },
+  "results/eurosis_fdeb_result.json": {
+    "ink_reduction": 0.01943352544946575,
+    "ink_pixels_before": 267373,
+    "ink_pixels_after": 262177,
+    "distortion": 1.0017620893251504,
+    "ambiguity": 2.6850226721913844,
+    "node_edge_dist_median": 3495.399975240847,
+    "node_edge_dist_q1": 2106.7497475787154,
+    "node_edge_dist_q3": 5008.548683173173,
+    "node_edge_dist_min": 0.00012092112406298678,
+    "dist_threshold_fractions": {
+      "10": 0.0003868347546727892,
+      "100": 0.004768496095383485,
+      "1000": 0.096507719536686
+    },
+    "confusion_score_sum": 599096678.6972818
+  },
+  "results/eurosis_kdeeb_result.json": {
+    "ink_reduction": 0.685431962090413,
+    "ink_pixels_before": 267373,
+    "ink_pixels_after": 84107,
+    "distortion": 2.2220360571341553,
+    "ambiguity": 14.226089986221751,
+    "node_edge_dist_median": 3386.3450963653863,
+    "node_edge_dist_q1": 1998.8050444801538,
+    "node_edge_dist_q3": 4896.430767346133,
+    "node_edge_dist_min": 0.0009036341005753679,
+    "dist_threshold_fractions": {
+      "10": 0.0010285797421060539,
+      "100": 0.008982169435060977,
+      "1000": 0.11440476046143992
+    },
+    "confusion_score_sum": 1523837807.9204483
+  }
+}

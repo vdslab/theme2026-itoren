@@ -22,7 +22,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.interpolate import interp1d
-from scipy.spatial import cKDTree
+from scipy.spatial import cKDTree, Delaunay
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
+from scipy.stats import wilcoxon
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
@@ -276,19 +279,24 @@ def node_edge_min_distances(nodes_dict, node_id_list, edge_keys, edge_list):
     return np.concatenate(all_distances)
 
 
+CONFUSION_DIST_CUTOFF = 10  # node_confusion_scoresの単位(px, WINDOW_SIZE=10000基準)。これより遠いエッジは無視する
+
+
 def node_confusion_scores(nodes_dict, node_id_list, edge_keys, edge_list, typical_spacing):
     """各ノードについて、非接続の全エッジとの「紛らわしさ」を合計したスコアを返す（{ノードID: 合計スコア}）。
         x = max(0, typical_spacing - d(v, e))   # エッジ全体への最短距離がtypical_spacingより近ければ大きい
         y = d(v, 最寄りの端点)                    # エッジの端点に近いほど小さい
         score(v, e) = x * y
-    を、そのノードにとって非接続な全エッジで合計する。端点のすぐそばにいる
+    を、d(v, e) <= CONFUSION_DIST_CUTOFF を満たす非接続エッジだけで合計する。端点のすぐそばにいる
     （＝グラフ構造的に当然近い）ケースはyが小さく効かなくなり、typical_spacing
     （レイアウト上の「普通の間隔」）より遠いエッジはxが0になって完全に効かなくなるので、
     「端点からは遠いのに経路自体には異様に近い」ケース（バンドリングが無関係なノードの
     すぐそばを通ってしまっている状態）だけが強調される。data_extent（キャンバス全体の
     サイズ）を基準にするとほとんどのエッジのxが大きい値のまま残ってしまい合計が
     「何でもない普通のエッジ」の数で決まってしまうため、代わりにノード間の実際の間隔
-    (typical_spacing)を基準にする。割り算を使わないため、d(v,e)が0に近くても発散しない。"""
+    (typical_spacing)を基準にする。割り算を使わないため、d(v,e)が0に近くても発散しない。
+    さらに、typical_spacingが大きいデータセットではd(v,e)がゆるくても端点距離yだけで
+    スコアが膨らんでしまうため、CONFUSION_DIST_CUTOFFで明確に「近い」と言える範囲だけに絞る。"""
     n_edges = len(edge_list)
     seg_per_edge = edge_list[0].shape[0] - 1
 
@@ -317,8 +325,11 @@ def node_confusion_scores(nodes_dict, node_id_list, edge_keys, edge_list, typica
         )
 
         own_mask = (sources == v) | (targets == v)
-        x = np.maximum(0.0, typical_spacing - d_min_per_edge[~own_mask])
-        y = d_nearest_endpoint[~own_mask]
+        d_other = d_min_per_edge[~own_mask]
+        y_other = d_nearest_endpoint[~own_mask]
+        close_mask = d_other <= CONFUSION_DIST_CUTOFF
+        x = np.maximum(0.0, typical_spacing - d_other[close_mask])
+        y = y_other[close_mask]
         scores[v] = float(np.sum(x * y))
     return scores
 
@@ -332,6 +343,167 @@ def distance_threshold_fractions(dist, thresholds=DIST_THRESHOLDS):
     アーティファクトが出ない。値が大きいほど、そのしきい値以内までノードに接近している
     （＝視覚的に衝突・誤読しやすい）ペアが多いことを示す。"""
     return {t: float(np.mean(dist <= t)) for t in thresholds}
+
+
+# -----------------------------
+# 評価指標: ボロノイ領域通過数 (VCC) と、その妥当性チェック用コントロール
+# -----------------------------
+# 考え方:
+#   エッジの描画曲線が、そのエッジと無関係なノードの「縄張り」(ボロノイ領域) を
+#   いくつ通過したかを数える。束がノードクラスタに突っ込む描画ほど値が大きくなる。
+#   ボロノイ領域は平面を隙間なく覆うので、専有円板ベースの指標と違って
+#   「罰されずにクラスタを縫って通る抜け道」が存在しない。
+#   詳細と証明は voronoi_metric_pros_cons.md を参照。
+VCC_SAMPLE_DIV = 8   # サンプリング間隔 h = median(最近傍ノード距離) / VCC_SAMPLE_DIV。
+                     # これは数値計算の細かさであって指標の定義に入るパラメータではない
+                     # （hを半分にしても値が変わらないことを _h_check で毎回確認して出力する）
+
+
+def node_index_arrays(nodes_dict, node_id_list, edge_keys):
+    """ノード座標を(N,2)配列に、エッジ端点をノード添字の配列に変換する"""
+    P = np.array([nodes_dict[v] for v in node_id_list], dtype=float)
+    idx = {v: i for i, v in enumerate(node_id_list)}
+    src = np.array([idx[s] for s, t in edge_keys])
+    tgt = np.array([idx[t] for s, t in edge_keys])
+    return P, src, tgt
+
+
+def densify_by_arclength(polylines, h):
+    """各折れ線を弧長間隔<=hで等間隔に再サンプリングする。
+    戻り値: 点S(M,2)、各点が属するエッジ番号eid(M,)、各点が代表する弧長の重みw(M,)"""
+    S, eid, w = [], [], []
+    for i, pl in enumerate(polylines):
+        pl = np.asarray(pl, dtype=float)
+        arc = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pl, axis=0), axis=1))])
+        total = arc[-1]
+        n = max(int(np.ceil(total / h)) + 1, 2)
+        t = np.linspace(0, total, n)
+        S.append(np.stack([np.interp(t, arc, pl[:, 0]), np.interp(t, arc, pl[:, 1])], axis=1))
+        eid.append(np.full(n, i))
+        wi = np.full(n, total / (n - 1))
+        wi[0] *= 0.5
+        wi[-1] *= 0.5     # 台形則（両端の点は半分の区間しか代表しない）
+        w.append(wi)
+    return np.concatenate(S), np.concatenate(eid), np.concatenate(w)
+
+
+def delaunay_hop_bound(P, src, tgt):
+    """エッジごとの「どんな曲線を描いても避けられない通過数」= d_Del(s,t) - 1 を返す。
+    ボロノイ領域が辺を共有する <=> ドロネー三角形分割で隣接、という対応から、
+    曲線が通る領域の集合はドロネーグラフ上で始点・終点を含む連結部分集合になるため、
+    通過数はドロネー最短ホップ数以上になる（voronoi_metric_pros_cons.md 定理4）。
+    この下界を引いた残りが「描き方のせいで増えた通過数」=余剰通過数である。
+    戻り値: (下界の配列(E,), 全ノードのドロネー三角形分割)。三角形分割は凸包判定にも使い回す。"""
+    tri = Delaunay(P)
+    s = tri.simplices
+    pairs = np.concatenate([s[:, [0, 1]], s[:, [1, 2]], s[:, [0, 2]]], axis=0)
+    n = len(P)
+    A = csr_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(n, n))
+    A = A + A.T
+    uniq, inv = np.unique(src, return_inverse=True)
+    hops = dijkstra(A, directed=False, unweighted=True, indices=uniq)[inv, tgt]
+    return hops - 1.0, tri
+
+
+def voronoi_crossing_counts(P, src, tgt, edge_list, tri, h):
+    """エッジごとのボロノイ領域通過数 |C(e)| を数える。
+    サンプル点の最近傍ノードが、その点の属するボロノイ領域を与える（ボロノイ領域の定義そのもの）。
+    戻り値:
+      count_all        エッジごとの通過数 (E,)
+      count_inside     ノード群の凸包の内側にあるサンプル点だけで数えた通過数 (E,)
+      len_outside_frac 曲線長のうち凸包の外側にある割合
+    凸包の外側は外周ノードの無限に広い領域なので、曲線を外へ逃がすと通過数が
+    安くなる（悪2）。count_inside と len_outside_frac は、その分がどれだけ
+    効いているかを後から切り分けるための内訳である。"""
+    S, eid, w = densify_by_arclength(edge_list, h)
+    nn = cKDTree(P).query(S, k=1)[1]
+    foreign = (nn != src[eid]) & (nn != tgt[eid])   # 端点自身の領域は数えない
+    inside = tri.find_simplex(S) >= 0               # 凸包の内側か（ドロネー三角形に乗るか）
+    N, E = len(P), len(src)
+
+    def counts(mask):
+        # (エッジ, ノード)の組を一意化して、エッジごとに異なる領域の数を数える
+        key = np.unique(eid[mask].astype(np.int64) * N + nn[mask])
+        return np.bincount(key // N, minlength=E).astype(float)
+
+    return counts(foreign), counts(foreign & inside), float(np.sum(w[~inside]) / np.sum(w))
+
+
+def make_bulge_edges(straight_edges, centroid, amplitude, n_samples=N_SAMPLES):
+    """ノード配置を一切見ずに、各エッジをレイアウトの外側へ単純に膨らませただけの描画を作る。
+        p(u) = (1-u)*s + u*t + amplitude * |t-s| * sin(pi*u) * n
+    n はエッジに垂直な単位ベクトルで、レイアウト重心から見て外向きに取る。
+    膨らみ量をエッジ長に比例させることで、どのエッジもほぼ同じ長さ比になり、
+    distortion を狙った値に合わせやすくなる（相似変換で不変にもなる）。
+
+    用途: VCC は曲線を凸包の外へ逃がすほど小さくなる（悪2）ので、ある手法の
+    VCC が良いことが「クラスタを避けた成果」なのか「ただ外へ膨らんだ結果」なのかを
+    区別できない。そこで、クラスタを全く考慮しないこの描画を同じ distortion に
+    揃えて比較する。これに勝てなければ、その手法の VCC の良さは膨らみで説明できる。"""
+    u = np.linspace(0, 1, n_samples)
+    bump = np.sin(np.pi * u)[:, None]
+    out = []
+    for e in straight_edges:
+        s, t = e[0], e[-1]
+        d = t - s
+        L = float(np.linalg.norm(d))
+        base = s + u[:, None] * d
+        if L < 1e-9:
+            out.append(base)
+            continue
+        nvec = np.array([-d[1], d[0]]) / L
+        if float(np.dot(nvec, 0.5 * (s + t) - centroid)) < 0:
+            nvec = -nvec      # 重心から見て外向きに揃える
+        out.append(base + amplitude * L * bump * nvec)
+    return out
+
+
+def match_bulge_distortion(straight_edges, centroid, target_distortion, iters=30, hi=10.0):
+    """distortion が target_distortion に一致する膨らみ量を二分探索で求める。
+    膨らみ量に対して各エッジの長さは単調増加なので、二分探索でよい。
+    戻り値: (膨らみ量, その描画, 実際のdistortion)"""
+    if target_distortion <= 1.0 + 1e-9:
+        e = make_bulge_edges(straight_edges, centroid, 0.0)
+        return 0.0, e, distortion(e, straight_edges)
+    lo, a = 0.0, hi
+    for _ in range(iters):
+        mid = 0.5 * (lo + hi)
+        if distortion(make_bulge_edges(straight_edges, centroid, mid), straight_edges) < target_distortion:
+            lo = mid
+        else:
+            hi = mid
+        a = 0.5 * (lo + hi)
+    e = make_bulge_edges(straight_edges, centroid, a)
+    return a, e, distortion(e, straight_edges)
+
+
+def voronoi_metrics(P, src, tgt, edge_list, tri, bound, h, check_h=True):
+    """VCC関連の指標をまとめて返す。
+      vcc            通過したボロノイ領域の数（エッジ1本あたりの平均）
+      vcc_excess     余剰通過数 = vcc - 下界。0なら全エッジが理論上の最良の描き方
+      vcc_inside     凸包の内側だけで数えた通過数
+      vcc_outside_share  通過数のうち、凸包の外側でしか触れていない領域の割合
+      len_outside_frac   曲線長のうち凸包の外側にある割合
+      bound_violations   下界を下回ったエッジの本数（定理4より0が正しい。
+                         0でなければサンプリングの取りこぼしを疑う）
+      _h_check       サンプリング間隔hを半分にしたときのvccの相対変化（0に近ければ精度は十分）"""
+    c_all, c_in, len_out = voronoi_crossing_counts(P, src, tgt, edge_list, tri, h)
+    excess = c_all - bound
+    out = {
+        "vcc": float(np.mean(c_all)),
+        "vcc_excess": float(np.mean(excess)),
+        "vcc_excess_median": float(np.median(excess)),
+        "vcc_inside": float(np.mean(c_in)),
+        "vcc_outside_share": float(1.0 - np.sum(c_in) / max(np.sum(c_all), 1e-12)),
+        "len_outside_frac": len_out,
+        "bound_violations": int(np.sum(excess < -1e-9)),
+        "vcc_per_edge": c_all.tolist(),
+        "vcc_excess_per_edge": excess.tolist(),
+    }
+    if check_h:
+        c2 = voronoi_crossing_counts(P, src, tgt, edge_list, tri, h / 2)[0]
+        out["_h_check"] = float(np.mean(c2) / max(out["vcc"], 1e-12) - 1.0)
+    return out
 
 
 # -----------------------------
@@ -372,9 +544,27 @@ def main():
     data_min, data_extent = compute_data_bounds(nodes, edge_lists.values())
     typical_spacing = compute_typical_spacing(nodes)
 
+    # VCC(ボロノイ領域通過数)の下準備。ドロネー三角形分割は「避けられない通過数」の
+    # 下界計算と凸包の内外判定の両方に使い回すので一度だけ作る。
+    P_nodes, src_idx, tgt_idx = node_index_arrays(nodes, node_ids, edges)
+    vcc_bound, delaunay_tri = delaunay_hop_bound(P_nodes, src_idx, tgt_idx)
+    vcc_h = typical_spacing / VCC_SAMPLE_DIV
+    layout_centroid = P_nodes.mean(axis=0)
+    print(f"避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: "
+          f"{float(np.mean(vcc_bound)):.3f}")
+
     all_dists = {}
     all_confusion = {}
+    all_vcc_excess = {}
     summary = {}
+
+    def eval_voronoi(name, edges_of_method, into):
+        """VCC関連の指標を計算し、エッジ単位の生データだけ別に取り分けて要約をintoに入れる"""
+        v = voronoi_metrics(P_nodes, src_idx, tgt_idx, edges_of_method, delaunay_tri, vcc_bound, vcc_h)
+        all_vcc_excess[name] = np.array(v.pop("vcc_excess_per_edge"))
+        v.pop("vcc_per_edge")
+        into.update(v)
+        return v
 
     # バンドリング無しの直線描画を基準（distortion=1.0固定）として先に評価しておく
     print("Evaluating Straight (baseline)...")
@@ -386,9 +576,10 @@ def main():
         "distortion": 1.0,
         "ambiguity": ambiguity(straight_edges, data_min, data_extent),
         "dist_threshold_fractions": distance_threshold_fractions(dist_straight),
-        "confusion_score_mean": float(np.mean(list(conf_straight.values()))),
-        "confusion_score_median": float(np.median(list(conf_straight.values()))),
+        "confusion_score_sum": float(np.sum(list(conf_straight.values()))),
+        "vcc_bound_mean": float(np.mean(vcc_bound)),
     }
+    eval_voronoi("Straight", straight_edges, summary["Straight"])
 
     # 引数で渡された各手法の結果ファイルについて指標を計算
     for path in result_paths:
@@ -412,27 +603,74 @@ def main():
             "node_edge_dist_q3": float(np.percentile(dist, 75)),
             "node_edge_dist_min": float(dist.min()),
             "dist_threshold_fractions": distance_threshold_fractions(dist),
-            "confusion_score_mean": float(np.mean(list(conf.values()))),
-            "confusion_score_median": float(np.median(list(conf.values()))),
+            "confusion_score_sum": float(np.sum(list(conf.values()))),
+        }
+        eval_voronoi(path, bundled, summary[path])
+
+        # 同じdistortionまで「クラスタを見ずに外へ膨らませただけ」の描画(コントロール)。
+        # この手法のVCCがこれに勝てないなら、良い値の正体は膨らみであってクラスタ回避ではない。
+        amp, bulge, bulge_dis = match_bulge_distortion(straight_edges, layout_centroid, dis)
+        ctrl = {}
+        eval_voronoi(f"Bulge({path})", bulge, ctrl)
+        summary[path]["bulge_control"] = {
+            "amplitude": amp, "distortion": bulge_dis,
+            "vcc": ctrl["vcc"], "vcc_excess": ctrl["vcc_excess"],
+            "len_outside_frac": ctrl["len_outside_frac"],
         }
 
     # 結果を整形してコンソールに表として出力
     print("\n=== Summary ===")
     thresh_headers = " ".join(f"{'<=' + str(t):>10}" for t in DIST_THRESHOLDS)
     header = (f"{'File':<28} {'InkReduction':>12} {'Distortion':>11} {'Ambiguity':>10} "
-              f"{'Dist(min)':>13} {thresh_headers} {'Confusion(mean)':>16}")
+              f"{'Dist(min)':>13} {thresh_headers} {'Confusion(sum)':>16}")
     print(header)
     print("-" * len(header))
     s = summary["Straight"]
     s_thresh = " ".join(f"{s['dist_threshold_fractions'][t] * 100:>9.2f}%" for t in DIST_THRESHOLDS)
     print(f"{'Straight':<28} {'--':>12} {s['distortion']:>11.4f} {s['ambiguity']:>10.4f} "
-          f"{np.median(all_dists['Straight']):>13.2f} {s_thresh} {s['confusion_score_mean']:>16.2f}")
+          f"{np.median(all_dists['Straight']):>13.2f} {s_thresh} {s['confusion_score_sum']:>16.2e}")
     for path in result_paths:
         r = summary[path]
         r_thresh = " ".join(f"{r['dist_threshold_fractions'][t] * 100:>9.2f}%" for t in DIST_THRESHOLDS)
         print(f"{path:<28} {r['ink_reduction']*100:>11.2f}% {r['distortion']:>11.4f} "
               f"{r['ambiguity']:>10.4f} {r['node_edge_dist_min']:>13.2f} {r_thresh} "
-              f"{r['confusion_score_mean']:>16.2f}")
+              f"{r['confusion_score_sum']:>16.2e}")
+
+    # ボロノイ領域通過数(VCC)の表。生のVCCは「どう描いても避けられない分」が大半を占めて
+    # 手法差が薄まるので、下界を引いた余剰通過数(VCC_ex)を主に見る。
+    # Bulge_ex は、同じdistortionまでクラスタを見ずに外へ膨らませただけの描画の余剰通過数。
+    # VCCは曲線を凸包の外へ逃がすほど安くなるため、VCC_ex < Bulge_ex でなければ
+    # 「クラスタを避けたから良かった」とは言えない（膨らみだけで説明できてしまう）。
+    print("\n=== ボロノイ領域通過数 (エッジ1本あたり) ===")
+    print(f"避けられない通過数(下界)の平均 = {float(np.mean(vcc_bound)):.3f}  "
+          f"/ サンプリング間隔 h = {vcc_h:.2f}px")
+    vh = (f"{'File':<28} {'VCC':>8} {'VCC_ex':>8} {'ratio':>7} {'Bulge_ex':>9} {'判定':>12} "
+          f"{'OutLen%':>8} {'Out share%':>11} {'hを半分に':>10} {'下界違反':>8} {'p値':>9}")
+    print(vh)
+    print("-" * len(vh))
+    base_ex = summary["Straight"]["vcc_excess"]
+    for l in labels:
+        r = summary[l]
+        ratio = r["vcc_excess"] / base_ex if base_ex > 1e-12 else float("nan")
+        b = r.get("bulge_control")
+        if b is None:
+            bulge_s, verdict = f"{'--':>9}", f"{'(基準)':>12}"
+        else:
+            bulge_s = f"{b['vcc_excess']:>9.3f}"
+            verdict = f"{'◯ 膨らみ以上' if r['vcc_excess'] < b['vcc_excess'] else '× 膨らみで説明可':>12}"
+        if l == "Straight":
+            p_s = f"{'--':>9}"
+        else:
+            d = all_vcc_excess[l] - all_vcc_excess["Straight"]
+            p_s = (f"{wilcoxon(d)[1]:>9.2e}" if np.any(d != 0) else f"{'1.0':>9}")
+        print(f"{l:<28} {r['vcc']:>8.3f} {r['vcc_excess']:>8.3f} {ratio:>7.3f} {bulge_s} {verdict} "
+              f"{r['len_outside_frac'] * 100:>7.2f}% {r['vcc_outside_share'] * 100:>10.2f}% "
+              f"{r['_h_check']:>+10.4f} {r['bound_violations']:>8d} {p_s}")
+    print("ratio: 直線描画の余剰通過数に対する比（1未満なら直線より良い）")
+    print("OutLen%: 曲線長のうちノード群の凸包の外にある割合 / Out share%: 通過数のうち凸包の外でしか触れていない領域の割合")
+    print("hを半分に: サンプリング間隔を半分にしたときのVCCの相対変化（0に近ければ数値精度は十分）")
+    print("下界違反: 定理4より0が正しい。0でなければサンプリングの取りこぼしを疑う")
+    print("p値: 直線描画に対するエッジ単位の余剰通過数の差（Wilcoxon符号付き順位検定・両側）")
 
     # 指標のサマリーをJSONとして保存（他ツールでの再利用・比較のため）
     result_json_path = RESULTS_DIR / f"{label}evaluate_result.json"
@@ -481,6 +719,20 @@ def main():
     fig.savefig(confusion_boxplot_path, dpi=120)
     plt.close(fig)
     print(f"{confusion_boxplot_path} に保存しました。")
+
+    # 余剰通過数のエッジ単位の分布。平均だけでなく分布を見ることで、
+    # 「一部のエッジだけが極端に悪い」のか「全体的に少し悪い」のかを区別する。
+    fig, ax = plt.subplots(figsize=(2.5 + 2 * len(labels), 8))
+    ax.boxplot([all_vcc_excess[l] for l in labels], labels=labels, showfliers=True, widths=0.5)
+    ax.set_ylabel("Excess Voronoi cell crossings per edge")
+    ax.set_title("Excess Voronoi Cell Crossings\n(0 = theoretically optimal route; higher = passes more unrelated node cells)")
+    ax.grid(True, axis="y", alpha=0.3)
+    plt.setp(ax.get_xticklabels(), rotation=20, ha="right")
+    fig.tight_layout()
+    vcc_boxplot_path = RESULTS_DIR / f"{label}evaluate_vcc_boxplot.png"
+    fig.savefig(vcc_boxplot_path, dpi=120)
+    plt.close(fig)
+    print(f"{vcc_boxplot_path} に保存しました。")
 
 
 if __name__ == "__main__":

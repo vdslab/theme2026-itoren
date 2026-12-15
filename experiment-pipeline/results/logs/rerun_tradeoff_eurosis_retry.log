@@ -1,0 +1,6 @@
+[sepb/eurosis] すべて済み
+[epb/eurosis] すべて済み
+[ffteb/eurosis] すべて済み
+[cubu/eurosis] 1 組 → C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\tradeoff\eurosis\cubu-20261213T201908Z
+  {'method': 'cubu', 'pR': 0.15, 'decay': 0.95, 'iterations': 40, 'code_sha': '60491098de71', 'status': 'fail: numpy.core._exceptions._ArrayMemoryError: Unable to allocate 2.16 GiB for an array with shape (290344779,) and data type float64'}
+[fermat/eurosis] すべて済み

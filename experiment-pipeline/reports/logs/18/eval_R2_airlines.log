@@ -1,0 +1,31 @@
+Loading airlines.json...
+Loading results/runs/airlines-fermat-021dd66f88/edges.json (results\runs\airlines-fermat-021dd66f88\edges.json)...
+Loading results/runs/airlines-fermat-R2-e5288e6996/edges.json (results\runs\airlines-fermat-R2-e5288e6996\edges.json)...
+避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: 4.048
+Evaluating Straight (baseline)...
+Evaluating results/runs/airlines-fermat-021dd66f88/edges.json...
+Evaluating results/runs/airlines-fermat-R2-e5288e6996/edges.json...
+
+=== Summary ===
+File                         InkReduction  Distortion  Ambiguity     Dist(min)       <=10      <=100     <=1000   Confusion(sum)
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                               --      1.0000     2.2360       1859.37      0.20%      2.02%     26.66%         8.99e+07
+results/runs/airlines-fermat-021dd66f88/edges.json       25.86%      1.3545     4.3354          0.57      0.00%      0.25%     27.00%         4.65e+04
+results/runs/airlines-fermat-R2-e5288e6996/edges.json     -179.71%      2.1420     2.1426          0.06      0.08%      1.08%     25.02%         4.15e+07
+
+=== ボロノイ領域通過数 (エッジ1本あたり、正確に数えた値) ===
+File                              VCC   ratio     Bulge           判定  OutLen%     下界違反        p値
+------------------------------------------------------------------------------------------------
+Straight                        8.320   1.000        --         (基準)    0.00%        0        --
+results/runs/airlines-fermat-021dd66f88/edges.json    8.303   0.998     9.126      ◯ 膨らみ以上   14.61%        0  3.39e-01
+results/runs/airlines-fermat-R2-e5288e6996/edges.json    8.794   1.057    10.241      ◯ 膨らみ以上   60.42%        0  4.26e-04
+ratio: 直線描画の通過数に対する比（1未満なら直線より良い）
+OutLen%: 曲線長のうちノード群の凸包の外にある割合
+下界違反: ドロネー下界を下回ったエッジ数。正確に数えているので 0 でなければ数え方の誤り
+p値: 直線描画に対するエッジ単位の通過数の差（Wilcoxon符号付き順位検定・両側）
+
+<scratch>\evaluate_result.json に保存しました。
+<scratch>\per_edge_vcc.npz に保存しました。
+<scratch>\evaluate_ecdf.png に保存しました。
+<scratch>\evaluate_boxplot.png に保存しました。
+<scratch>\evaluate_vcc_boxplot.png に保存しました。

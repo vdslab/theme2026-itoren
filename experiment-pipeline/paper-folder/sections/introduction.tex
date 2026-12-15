@@ -1,0 +1,41 @@
+% \firstsection{Introduction} は main.tex 側にある
+Edge bundling trades the precise course of individual edges for a less cluttered
+picture: geometrically compatible edges are pulled together so that the overall
+connection pattern becomes visible~\cite{lhuillier2017star}.
+Most bundling methods decide \emph{where} bundles go from the edges themselves, through
+attraction between compatible edges~\cite{holten2009fdeb} or through a density of edge
+samples~\cite{hurter2012kdeeb,vanderzwan2016cubu}.
+The node positions play little role in this decision, so a bundle can pass straight
+through a cluster of nodes that have nothing to do with its edges.
+A reader then cannot easily tell whether an edge terminates at one of those nodes or
+merely runs over it.
+Wallinger et al.~\cite{wallinger2022epb} pointed out that bundling can create connections that do
+not exist in the data, and measured whether two nodes \emph{appear connected} through nearly
+parallel edges.
+Whether an edge \emph{appears to pass through} an unrelated node is not captured by that measure
+or by the usual ink and distortion measures of bundling.
+
+We take the opposite view and let the nodes decide where bundles may go.
+We regard each node as a planet: just as a massive body bends the light that passes it
+(gravitational lensing), each node slows down the light that passes near it.
+An edge is drawn as the path light would take between its two endpoints, i.e.\ the
+path of least travel time (Fermat's principle).
+Passing close to unrelated nodes costs time because light is slow there, whereas going around
+them costs time because the path is longer.
+Light therefore goes around a group of unrelated nodes when the extra length takes less time
+than crossing the slow region, and crosses it otherwise.
+Edges whose endpoints lie near each other share the same low-index corridors between clusters,
+and these shared corridors form the bundles.
+Because there is no attraction between edges, bundles tend to pass around unrelated clusters, at
+the cost of saving less ink than methods that pull edges together.
+
+Our contributions are:
+\begin{itemize}
+  \item an edge bundling method in which a refractive-index field is built from the
+    nodes only and every edge is the least-time path in that field, computed with
+    the fast marching method~\cite{sethian1996fmm} (\cref{sec:method});
+  \item a measure of how many Voronoi cells of unrelated nodes an edge crosses, i.e.\ which nodes it
+    appears to pass through (\cref{sec:metric});
+  \item a comparison against three established bundling methods
+    (\cref{sec:experiments,sec:results}).
+\end{itemize}

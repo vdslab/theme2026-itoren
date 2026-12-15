@@ -1,0 +1,45 @@
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-d92a8793c9\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-d92a8793c9\edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-epb-8056d2d3e2\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-epb-8056d2d3e2\edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fdeb-81e91fb7f6\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fdeb-81e91fb7f6\edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-vcc-98e10b6de8\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-vcc-98e10b6de8\edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-kdeeb-691c87b2cc\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-kdeeb-691c87b2cc\edges.json)...
+避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: 3.901
+Evaluating Straight (baseline)...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-d92a8793c9\edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-epb-8056d2d3e2\edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fdeb-81e91fb7f6\edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-vcc-98e10b6de8\edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-kdeeb-691c87b2cc\edges.json...
+
+=== Summary ===
+File                         InkReduction  Distortion  Ambiguity     Dist(min)       <=10      <=100     <=1000   Confusion(sum)
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                               --      1.0000     3.2599       1921.48      0.19%      1.94%     25.67%         1.32e+08
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-d92a8793c9\edges.json       21.87%      1.3458     5.5487          1.16      0.00%      0.26%     25.81%         4.67e+04
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-epb-8056d2d3e2\edges.json       44.84%      1.0825     6.4490          0.01      0.24%      2.38%     27.51%         1.71e+08
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fdeb-81e91fb7f6\edges.json       51.11%      1.7786     9.3405          0.00      0.29%      2.68%     32.08%         1.64e+08
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-vcc-98e10b6de8\edges.json      -81.44%      1.1502     2.3228          0.00      0.09%      1.09%     22.48%         3.47e+07
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-kdeeb-691c87b2cc\edges.json       85.74%      1.6163    38.9002          0.04      0.16%      2.84%     30.90%         8.33e+07
+
+=== ボロノイ領域通過数 (エッジ1本あたり) ===
+避けられない通過数(下界)の平均 = 3.901  / サンプリング間隔 h = 23.51px
+File                              VCC   VCC_ex   ratio  Bulge_ex           判定  OutLen%  Out share%      hを半分に     下界違反        p値
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                        7.775    3.874   1.000        --         (基準)    0.00%       0.00%    +0.0098        0        --
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-d92a8793c9\edges.json    7.654    3.753   0.969     4.691      ◯ 膨らみ以上   16.67%      10.33%    +0.0080        0  5.57e-01
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-epb-8056d2d3e2\edges.json    8.832    4.931   1.273     4.385    × 膨らみで説明可    0.00%       0.00%    +0.0117        0  7.06e-85
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fdeb-81e91fb7f6\edges.json   10.922    7.021   1.813     5.263    × 膨らみで説明可    0.00%       0.00%    +0.0074        0 8.68e-229
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-fermat-vcc-98e10b6de8\edges.json    6.402    2.501   0.646     4.472      ◯ 膨らみ以上   39.88%      19.12%    +0.0074        0  3.34e-96
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-kdeeb-691c87b2cc\edges.json   12.012    8.111   2.094     5.029    × 膨らみで説明可    0.13%       0.02%    +0.0032        0 1.29e-310
+ratio: 直線描画の余剰通過数に対する比（1未満なら直線より良い）
+OutLen%: 曲線長のうちノード群の凸包の外にある割合 / Out share%: 通過数のうち凸包の外でしか触れていない領域の割合
+hを半分に: サンプリング間隔を半分にしたときのVCCの相対変化（0に近ければ数値精度は十分）
+下界違反: 定理4より0が正しい。0でなければサンプリングの取りこぼしを疑う
+p値: 直線描画に対するエッジ単位の余剰通過数の差（Wilcoxon符号付き順位検定・両側）
+
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\airlines-00eb00cd27\airlines_evaluate_result.json に保存しました。
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\airlines-00eb00cd27\airlines_per_edge_vcc_excess.npz に保存しました。
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\airlines-00eb00cd27\airlines_evaluate_ecdf.png に保存しました。
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\airlines-00eb00cd27\airlines_evaluate_boxplot.png に保存しました。
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\eval\airlines-00eb00cd27\airlines_evaluate_vcc_boxplot.png に保存しました。

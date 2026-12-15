@@ -1,0 +1,42 @@
+{
+  "method": "fdeb",
+  "dataset": "eurosis.json",
+  "round": 2,
+  "grid": {
+    "S0": [
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0,
+      100.0,
+      300.0
+    ],
+    "K": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "threshold": [
+      0.2,
+      0.3,
+      0.4,
+      0.6
+    ]
+  },
+  "n_trials": 37,
+  "n_ok": 34,
+  "criterion": "Ink Reduction 最大（overshoot < 0.25 の中で）",
+  "chosen": {
+    "K": 0.1,
+    "S0": 30.0,
+    "method": "fdeb",
+    "threshold": 0.3,
+    "distortion": 1.9732069264498273,
+    "ink_reduction": 0.34228084384280144,
+    "overshoot": 9.094947017729283e-17,
+    "run_sec": 95.3,
+    "status": "ok"
+  },
+  "fixed": null
+}

@@ -1,0 +1,54 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Edge bundling.}
+Lhuillier et al.~\cite{lhuillier2017star} survey the field.
+Hierarchical edge bundling~\cite{holten2006heb} routes edges along a given hierarchy,
+and geometry-based edge clustering~\cite{cui2008gbec} along a control mesh.
+Force-directed edge bundling (FDEB)~\cite{holten2009fdeb} subdivides edges and lets
+compatible edges attract each other.
+MINGLE~\cite{gansner2011mingle} merges edges agglomeratively to save ink.
+Image-based methods move edges toward a density or a skeleton computed from the edges
+themselves~\cite{telea2010sbeb,ersoy2011skeleton,hurter2012kdeeb}; CUBu~\cite{vanderzwan2016cubu}
+makes this real-time on the GPU.
+In all of these, bundles are shaped by the edges, and nodes enter only as endpoints.
+Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb} instead routes an edge along a
+path in the graph itself to reduce independent-edge ambiguity.
+Two bundling methods route edges on a structure built from the drawing.
+Winding Roads~\cite{lambert2010winding} computes the routes on a grid built from the graph, and
+Pupyrev et al.~\cite{pupyrev2016ordered} route the edges to minimize a weighted sum of their
+total length and ink, so that edges share routes, and draw them without crossing nodes.
+In our method the nodes alone define a continuous refractive-index field, and each edge is routed
+independently with no term that rewards sharing a route.
+
+\paragraph{Evaluating bundled drawings.}
+Graph drawings are traditionally assessed with aesthetic metrics such as the number of edge
+crossings~\cite{purchase2002metrics}, and crossings at shallow angles are known to hurt
+readability~\cite{huang2008crossing}.
+Bundled drawings are usually compared by ink reduction and
+distortion~\cite{gansner2011mingle,wallinger2022epb}.
+Wallinger et al.~\cite{wallinger2022epb} defined the ambiguity of a bundled drawing as the fraction of false
+neighbours that a reader could reach by following nearly parallel or shallowly crossing curves.
+Luo et al.~\cite{luo2012ambiguityfree} proposed an ambiguity-free bundling for the local
+detailed view of an interactive interface.
+A qualitative study found that people prefer bundled drawings but follow false connections in
+tightly bundled ones~\cite{wallinger2025perceive}.
+Most of these measures concern how edges relate to each other or to their straight-line drawing;
+our metric (\cref{sec:metric}) instead counts the territories of unrelated nodes that an edge
+passes through, and we report it alongside ink, distortion and ambiguity.
+
+\paragraph{Gravitational lensing.}
+In gravitational lensing, light from a distant source that passes a galaxy is slowed down near
+its mass.
+In the weak-field limit this acts like a medium whose refractive index exceeds one by an amount
+proportional to $1/r$, and the light that reaches an observer follows paths whose travel time is
+stationary, i.e.\ Fermat's principle~\cite{schneider1992lenses,blandford1986fermat,perlick2004lensing}.
+Light that would pass through the mass takes long, so the observer sees images of the source beside
+the galaxy rather than behind it.
+We borrow two parts of this: every node slows light down around it, and an edge is the
+least-time path of light between two fixed points, its endpoints.
+We change three parts.
+The $1/r$ form is softened at the node and cut off at a distance (\cref{sec:method}); the
+endpoints of an edge do not slow down their own edge; and whereas a lens produces one image for
+every stationary point, including saddles and maxima~\cite{blandford1986fermat}, we draw only the
+fastest path, so each edge has exactly one curve.

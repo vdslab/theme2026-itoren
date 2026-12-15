@@ -1,0 +1,7 @@
+results/runs/.tmp-*/
+__pycache__/
+# 描画そのもの（1 件最大 30MB）は git に入れない。meta.json と run.log は入れる（要判断: PR #2）
+results/runs/*/edges.json
+
+# 比較手法の公式の実装（ライセンスの記載がないので再配布しない。baselines/fetch_official.sh で取得）
+external/

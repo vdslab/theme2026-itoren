@@ -1,0 +1,6 @@
+# latexmk main.tex で pdfLaTeX + BibTeX を必要な回数だけ回す（latexmk -pdf main.tex と同じ）
+$pdf_mode = 1;
+$bibtex_use = 2;          # .bib が変わったら BibTeX を再実行し、.bbl も掃除対象にする
+$pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
+$clean_ext = 'synctex.gz synctex.gz(busy) run.xml bbl';
+@default_files = ('main.tex');

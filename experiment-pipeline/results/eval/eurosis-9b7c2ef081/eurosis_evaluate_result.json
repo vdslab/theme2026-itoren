@@ -1,0 +1,181 @@
+{
+  "Straight": {
+    "distortion": 1.0,
+    "ambiguity": 2.6172351783413337,
+    "dist_threshold_fractions": {
+      "10": 0.00038529358035138363,
+      "100": 0.004746097695245724,
+      "1000": 0.09640805693056845
+    },
+    "confusion_score_sum": 130803613.65439202,
+    "vcc_bound_mean": 3.2404429211705774,
+    "vcc": 5.194568942789349,
+    "vcc_excess": 1.9541260216187715,
+    "vcc_excess_median": 1.0,
+    "vcc_inside": 5.194568942789349,
+    "vcc_outside_share": 0.0,
+    "len_outside_frac": 3.375771356878112e-05,
+    "bound_violations": 0,
+    "_h_check": 0.007739938080495223
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-fermat-b293afa3a2\\edges.json": {
+    "ink_reduction": 0.20664399399454247,
+    "ink_pixels_before": 273751,
+    "ink_pixels_after": 217182,
+    "distortion": 1.2426979365218864,
+    "ambiguity": 4.221709399474393,
+    "node_edge_dist_median": 3471.6017937141582,
+    "node_edge_dist_q1": 2077.460042922406,
+    "node_edge_dist_q3": 4989.508338884145,
+    "node_edge_dist_min": 24.65666056707823,
+    "dist_threshold_fractions": {
+      "10": 0.0,
+      "100": 0.0030114546240264145,
+      "1000": 0.09906432224598827
+    },
+    "confusion_score_sum": 0.0,
+    "vcc": 5.304112839441076,
+    "vcc_excess": 2.0636699182704983,
+    "vcc_excess_median": 1.0,
+    "vcc_inside": 5.251515950435012,
+    "vcc_outside_share": 0.009916246241021942,
+    "len_outside_frac": 0.018119599613007166,
+    "bound_violations": 2,
+    "_h_check": 0.0067599473121753295,
+    "bulge_control": {
+      "amplitude": 0.3401675773784518,
+      "distortion": 1.242697930783878,
+      "vcc": 6.177432111784867,
+      "vcc_excess": 2.9369891906142893,
+      "len_outside_frac": 0.014472998233080209
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-cubu-728267a153\\edges.json": {
+    "ink_reduction": 0.5529039163327257,
+    "ink_pixels_before": 273751,
+    "ink_pixels_after": 122393,
+    "distortion": 4.846764152030783,
+    "ambiguity": 15.761391504435496,
+    "node_edge_dist_median": 3190.4194939757017,
+    "node_edge_dist_q1": 1720.6445873270702,
+    "node_edge_dist_q3": 4652.482938111365,
+    "node_edge_dist_min": 0.00021635803639928316,
+    "dist_threshold_fractions": {
+      "10": 0.001454149344723502,
+      "100": 0.012709653648812403,
+      "1000": 0.14209956027214263
+    },
+    "confusion_score_sum": 715845227.2039199,
+    "vcc": 14.734115475876616,
+    "vcc_excess": 11.493672554706038,
+    "vcc_excess_median": 10.0,
+    "vcc_inside": 14.734115475876616,
+    "vcc_outside_share": 0.0,
+    "len_outside_frac": 1.2381098984067962e-05,
+    "bound_violations": 0,
+    "_h_check": 0.006862122337236931,
+    "bulge_control": {
+      "amplitude": 2.3395704245194793,
+      "distortion": 4.846764160846388,
+      "vcc": 15.067756393356182,
+      "vcc_excess": 11.827313472185605,
+      "len_outside_frac": 0.3738278514205223
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-epb-50831894b9\\edges.json": {
+    "ink_reduction": 0.37028540535011745,
+    "ink_pixels_before": 273751,
+    "ink_pixels_after": 172385,
+    "distortion": 1.1081125579098077,
+    "ambiguity": 4.734427141268076,
+    "node_edge_dist_median": 3471.633255185778,
+    "node_edge_dist_q1": 2082.5572813086287,
+    "node_edge_dist_q3": 4990.109702700287,
+    "node_edge_dist_min": 0.001594521100187581,
+    "dist_threshold_fractions": {
+      "10": 0.0006054760184028543,
+      "100": 0.006228810137392608,
+      "1000": 0.10085557778728055
+    },
+    "confusion_score_sum": 220447968.7275228,
+    "vcc": 6.612048510413921,
+    "vcc_excess": 3.371605589243343,
+    "vcc_excess_median": 2.0,
+    "vcc_inside": 6.612048510413921,
+    "vcc_outside_share": 0.0,
+    "len_outside_frac": 3.922157529707715e-05,
+    "bound_violations": 0,
+    "_h_check": 0.006000917083673896,
+    "bulge_control": {
+      "amplitude": 0.2175238123163581,
+      "distortion": 1.1081125556098426,
+      "vcc": 5.572897442657527,
+      "vcc_excess": 2.3324545214869494,
+      "len_outside_frac": 0.003733920323082321
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-ffteb-833da7ec04\\edges.json": {
+    "ink_reduction": 0.7853268115915558,
+    "ink_pixels_before": 273751,
+    "ink_pixels_after": 58767,
+    "distortion": 6.695860053403048,
+    "ambiguity": 37.88571509696471,
+    "node_edge_dist_median": 3187.2422178403176,
+    "node_edge_dist_q1": 1746.7669691793121,
+    "node_edge_dist_q3": 4654.073257109307,
+    "node_edge_dist_min": 0.0002617752323977946,
+    "dist_threshold_fractions": {
+      "10": 0.0015123029891178708,
+      "100": 0.013041417107733634,
+      "1000": 0.14299313314369355
+    },
+    "confusion_score_sum": 659964990.6699436,
+    "vcc": 15.169259161613498,
+    "vcc_excess": 11.928816240442922,
+    "vcc_excess_median": 10.0,
+    "vcc_inside": 15.169259161613498,
+    "vcc_outside_share": 0.0,
+    "len_outside_frac": 0.0001608563008868647,
+    "bound_violations": 0,
+    "_h_check": 0.005787580165806272,
+    "bulge_control": {
+      "amplitude": 3.283003172837198,
+      "distortion": 6.695860056055866,
+      "vcc": 17.14856314263116,
+      "vcc_excess": 13.908120221460585,
+      "len_outside_frac": 0.4829912809463627
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\eurosis-sepb-31c02ae0a4\\edges.json": {
+    "ink_reduction": 0.24407947368228788,
+    "ink_pixels_before": 273751,
+    "ink_pixels_after": 206934,
+    "distortion": 1.0872773622360314,
+    "ambiguity": 4.01894518526397,
+    "node_edge_dist_median": 3481.1904562970894,
+    "node_edge_dist_q1": 2093.0347572497562,
+    "node_edge_dist_q3": 4997.215748613973,
+    "node_edge_dist_min": 0.00019398966419705615,
+    "dist_threshold_fractions": {
+      "10": 0.0005571858896654809,
+      "100": 0.005875264748062179,
+      "1000": 0.09905363677069319
+    },
+    "confusion_score_sum": 188752977.52057573,
+    "vcc": 6.234642762984445,
+    "vcc_excess": 2.9941998418138676,
+    "vcc_excess_median": 2.0,
+    "vcc_inside": 6.234642762984445,
+    "vcc_outside_share": 0.0,
+    "len_outside_frac": 4.095850212961591e-05,
+    "bound_violations": 0,
+    "_h_check": 0.005920162381596539,
+    "bulge_control": {
+      "amplitude": 0.19406264182180166,
+      "distortion": 1.087277359256851,
+      "vcc": 5.490772475612971,
+      "vcc_excess": 2.250329554442394,
+      "len_outside_frac": 0.002750617513300841
+    }
+  }
+}

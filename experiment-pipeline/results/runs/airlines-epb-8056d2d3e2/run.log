@@ -1,0 +1,6 @@
+$ python baselines/epb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\airlines.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-airlines-epb-8056d2d3e2\edges.json --k 2.0 --d 2.0
+nodes=235, edges=2101, k=2.0, d=2.0
+unique edges=1297: {'bundled': 1005, 'too_long': 15, 'no_path': 34, 'locked': 243}
+EPB done in 0.6s
+
+

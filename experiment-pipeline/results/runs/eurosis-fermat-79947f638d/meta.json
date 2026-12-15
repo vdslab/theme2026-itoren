@@ -1,0 +1,62 @@
+{
+  "exp_id": "eurosis-fermat-79947f638d",
+  "config": {
+    "name": "fermat",
+    "role": "proposed",
+    "dataset": "eurosis.json",
+    "runner": "fermat_grid",
+    "workers": 8,
+    "params": {
+      "rg_rel": 64.0,
+      "eps_rel": 0.3,
+      "screen_rel": 0.2,
+      "grid_rel": 0.25,
+      "rg_mode": "uniform",
+      "exclusion": true,
+      "exclusion_hops": 0,
+      "margin_rel": 1.0,
+      "min_margin_rel": 8.0,
+      "n_samples": 100,
+      "smooth_iters": 8,
+      "smooth_lambda": 0.25
+    }
+  },
+  "config_path": "experiments\\configs\\eurosis\\fermat.yaml",
+  "explore": false,
+  "key": {
+    "name": "fermat",
+    "runner": "fermat_grid",
+    "params": {
+      "rg_rel": 64.0,
+      "eps_rel": 0.3,
+      "screen_rel": 0.2,
+      "grid_rel": 0.25,
+      "rg_mode": "uniform",
+      "exclusion": true,
+      "exclusion_hops": 0,
+      "margin_rel": 1.0,
+      "min_margin_rel": 8.0,
+      "n_samples": 100,
+      "smooth_iters": 8,
+      "smooth_lambda": 0.25
+    },
+    "command": null,
+    "dataset_sha": "460e9cb776c949edfdb723de692d5aa051781a60554f24080663a4f1ca9d09d5",
+    "code:fermat_grid_eb.py": "dc8e36d459e8542f0d9383ec854bcf818a7d2a3a461aaf816b4d56923faa4b56",
+    "code:gravity_lens_eb.py": "bb71dde8a51168deba51fb85619c525337a0ed8ced27a0e3b6812943cd3d9119",
+    "code:schwarzschild_eb.py": "1b93e99b5894cec3375549dd0e1338132ee63d6738beb358abdb75f7d9dd9a0d",
+    "code:fermat_grid_path.py": "2dcf7a4e3c67bb43ca8d54e97a35592326c5b7cda0098659855382bca1be0ab4"
+  },
+  "git": {
+    "commit": "91cc5dc9c0f5dd6139292be3fbf51846c71c2c8c",
+    "dirty": true
+  },
+  "started_utc": "2026-12-11T11:20:08.540330+00:00",
+  "elapsed_sec": 26.4,
+  "n_edges": 7586,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

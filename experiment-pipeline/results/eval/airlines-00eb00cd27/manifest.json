@@ -1,0 +1,36 @@
+{
+  "dataset": "airlines.json",
+  "label": "airlines_",
+  "methods": [
+    {
+      "exp_id": "airlines-fermat-d92a8793c9",
+      "name": "fermat",
+      "role": "proposed",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-fermat-d92a8793c9\\edges.json"
+    },
+    {
+      "exp_id": "airlines-epb-8056d2d3e2",
+      "name": "epb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-epb-8056d2d3e2\\edges.json"
+    },
+    {
+      "exp_id": "airlines-fdeb-81e91fb7f6",
+      "name": "fdeb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-fdeb-81e91fb7f6\\edges.json"
+    },
+    {
+      "exp_id": "airlines-fermat-vcc-98e10b6de8",
+      "name": "fermat-vcc",
+      "role": "control",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-fermat-vcc-98e10b6de8\\edges.json"
+    },
+    {
+      "exp_id": "airlines-kdeeb-691c87b2cc",
+      "name": "kdeeb",
+      "role": "baseline",
+      "path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-kdeeb-691c87b2cc\\edges.json"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+airlines.json: airlines-fermat-021dd66f88 vs airlines-fermat-fullgrid-9b6e9acfea: edges=1297  identical=100.0%  >0.25d=0.0%  max=0d
+eurosis.json: eurosis-fermat-8ffd04ea49 vs eurosis-fermat-fullgrid-e247076735: edges=6462  identical=100.0%  >0.25d=0.0%  max=0d
+== airlines-fermat-021dd66f88
+   1297 edges in 13.3s  (窓の中央値 12099 セル)
+   窓の縁に触れた経路: 0.0%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 18.512%
+== airlines-fermat-fullgrid-9b6e9acfea
+   1297 edges in 12.9s  (窓の中央値 76729 セル)
+   窓の縁に触れた経路: 0.0%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 37.350%
+== eurosis-fermat-8ffd04ea49
+   6462 edges in 42.2s  (窓の中央値 7138 セル)
+   窓の縁に触れた経路: 0.0%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 8.961%
+== eurosis-fermat-fullgrid-e247076735
+   6462 edges in 247.8s  (窓の中央値 366025 セル)
+   窓の縁に触れた経路: 0.0%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 40.814%
+== airlines-fermat-R2-e5288e6996
+   1297 edges in 7.7s  (窓の中央値 12099 セル)
+   窓の縁に触れた経路: 30.9%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 0.133%
+== eurosis-fermat-R2-7b8e9b46d0
+   6462 edges in 19.1s  (窓の中央値 7138 セル)
+   窓の縁に触れた経路: 7.2%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 0.151%
+airlines.json: edges=1297  T>bound(=�O�����o�H�������\������): 381 (29.38%)  max T/bound=4.529  median=0.813

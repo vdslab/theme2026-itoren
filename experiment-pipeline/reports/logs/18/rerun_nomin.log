@@ -1,0 +1,92 @@
+config 8 件のうち未実行 2 件
+  - airlines-fermat-7ba74ba5e6  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml)
+  - eurosis-fermat-0297914c90  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml)
+[run] airlines-fermat-7ba74ba5e6  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml)
+   d_nn = 188.1px → r_g = 12038.06px, ε = 56.4px, 遮蔽長 = 38px, grid = 47.0px (277×277)
+   n: min=1.000 median=1.000 max=328.7
+   除外集合の平均サイズ: 2.0 ノード/エッジ
+   1000/1297 edges  (10s)
+   1297 edges in 11.4s  (窓の中央値 12099 セル)
+   窓の縁に触れた経路: 0.2%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 16.448%
+[done] airlines-fermat-7ba74ba5e6 (14s)
+[run] eurosis-fermat-0297914c90  (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml)
+   d_nn = 86.0px → r_g = 5503.93px, ε = 25.8px, 遮蔽長 = 17px, grid = 21.5px (605×605)
+   n: min=1.000 median=1.000 max=240.7
+   除外集合の平均サイズ: 2.0 ノード/エッジ
+   1000/6462 edges  (14s)
+   2000/6462 edges  (18s)
+   3000/6462 edges  (20s)
+   4000/6462 edges  (24s)
+   5000/6462 edges  (29s)
+   6000/6462 edges  (36s)
+   6462 edges in 36.4s  (窓の中央値 6240 セル)
+   窓の縁に触れた経路: 0.2%  （margin 不足の目安）
+   除外後に n<1 を 1.0 に戻したセル: 平均 7.057%
+[done] eurosis-fermat-0297914c90 (40s)
+[airlines] 評価中: 4 手法
+[eurosis] 評価中: 4 手法
+# 実験結果の要約（make_tables.py が自動生成）
+
+## airlines
+
+評価フォルダ: `results/eval/airlines-fa827d992e`
+
+| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC↓（平均） | 直線より悪いエッジ | 直線より良いエッジ | Bulge | 膨らみに勝つ | p(vs直線, 符号検定) | 凸包外の長さ | 下界違反（確認用） |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Straight | - | - | 1.000 | 1.990 | 0.636 | 0.024 | 8.320 | - | - | - | - | - | - | - |
+| fermat | proposed | 0.293 | 1.352 | 3.990 | 0.822 | 0.055 | 8.298 | 38.6% | 33.8% | 9.143 | ◯ | 5.02e-02 | 14.6% | 0 |
+| cubu | baseline | 0.540 | 1.068 | 4.833 | 0.797 | 0.059 | 8.592 | 39.2% | 27.8% | 8.813 | ◯ | 5.88e-07 | 0.0% | 0 |
+| epb | baseline | 0.434 | 1.073 | 3.826 | 0.777 | 0.046 | 9.402 | 44.3% | 15.3% | 8.811 | × | 4.05e-43 | 0.0% | 0 |
+| sepb | baseline | 0.430 | 1.082 | 3.824 | 0.785 | 0.046 | 9.412 | 46.3% | 14.3% | 8.839 | × | 6.80e-52 | 0.0% | 0 |
+
+提案手法 `fermat` vs 各手法（エッジ単位の通過数, 符号検定, Holm 補正）
+
+| 相手 | 差の中央値 | 提案が良いエッジ | 同じエッジ | 提案が悪いエッジ | p | p(Holm) |
+|---|---|---|---|---|---|---|
+| cubu | +0.000 | 39.2% | 25.3% | 35.5% | 1.39e-01 | 1.39e-01 |
+| epb | +0.000 | 49.6% | 24.7% | 25.8% | 2.86e-23 | 5.71e-23 |
+| sepb | -1.000 | 51.3% | 25.8% | 22.9% | 3.15e-33 | 9.44e-33 |
+
+## eurosis
+
+評価フォルダ: `results/eval/eurosis-2de8340400`
+
+| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC↓（平均） | 直線より悪いエッジ | 直線より良いエッジ | Bulge | 膨らみに勝つ | p(vs直線, 符号検定) | 凸包外の長さ | 下界違反（確認用） |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Straight | - | - | 1.000 | 2.304 | 0.599 | 0.212 | 5.538 | - | - | - | - | - | - | - |
+| fermat | proposed | 0.220 | 1.264 | 3.804 | 0.801 | 0.338 | 5.720 | 36.0% | 25.2% | 6.678 | ◯ | 1.36e-28 | 1.7% | 0 |
+| cubu | baseline | 0.277 | 1.051 | 3.364 | 0.738 | 0.311 | 6.055 | 36.1% | 16.5% | 5.686 | × | 6.94e-108 | 0.0% | 0 |
+| epb | baseline | 0.268 | 1.076 | 3.586 | 0.739 | 0.283 | 6.562 | 37.4% | 9.3% | 5.806 | × | 1.17e-255 | 0.0% | 0 |
+| sepb | baseline | 0.245 | 1.088 | 3.546 | 0.737 | 0.283 | 6.638 | 41.2% | 8.2% | 5.852 | × | 0.00e+00 | 0.0% | 0 |
+
+提案手法 `fermat` vs 各手法（エッジ単位の通過数, 符号検定, Holm 補正）
+
+| 相手 | 差の中央値 | 提案が良いエッジ | 同じエッジ | 提案が悪いエッジ | p | p(Holm) |
+|---|---|---|---|---|---|---|
+| cubu | +0.000 | 35.4% | 35.7% | 28.9% | 9.36e-11 | 9.36e-11 |
+| epb | +0.000 | 39.5% | 34.7% | 25.8% | 7.47e-43 | 1.49e-42 |
+| sepb | +0.000 | 42.5% | 33.5% | 24.1% | 2.62e-74 | 7.85e-74 |
+
+## パラメータ調整（airlines のみ）
+
+| 手法 | 試行 | 成功 | 基準 | 選んだ値 |
+|---|---|---|---|---|
+| cubu | 30 | 30 | Ink Reduction 最大（overshoot < 0.25 の中で） | pR=0.03, iterations=20.0 |
+| epb | 12 | 12 | 曖昧さ（EPB の定義, δ=1）<= 既定値の 0.7773 の中で Ink Reduction 最大 | k=2.0, d=2.0 |
+| fermat | 121 | 121 | Ink Reduction 最大（overshoot < 0.25 の中で）。VCC_ex は使わない | rg_rel=64.0, screen_rel=0.2, eps_rel=0.3 |
+| sepb | 20 | 20 | 曖昧さ（EPB の定義, δ=1）<= 既定値の 0.7855 の中で Ink Reduction 最大 | t=2.0, rho=2.0 |
+
+[airlines] Straight, Ours, EPB, S-EPB, CUBu → C:\Users\lotus\thesis2026-itoren\experiment-pipeline\paper-folder\figures\compare_airlines.pdf
+[eurosis] Straight, Ours, EPB, S-EPB, CUBu → C:\Users\lotus\thesis2026-itoren\experiment-pipeline\paper-folder\figures\compare_eurosis.pdf
+Traceback (most recent call last):
+  File "C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\make_vcc_map.py", line 174, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\make_vcc_map.py", line 104, in main
+    polys, ridges = cell_polygons(P)
+                    ^^^^^^^^^^^^^^^^
+  File "C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\make_vcc_map.py", line 71, in cell_polygons
+    return polys, ridges
+                  ^^^^^^
+NameError: name 'ridges' is not defined

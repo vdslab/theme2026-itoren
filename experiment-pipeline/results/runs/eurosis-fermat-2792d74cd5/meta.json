@@ -1,0 +1,51 @@
+{
+  "exp_id": "eurosis-fermat-2792d74cd5",
+  "config": {
+    "name": "fermat",
+    "role": "proposed",
+    "dataset": "eurosis.json",
+    "runner": "fermat_grid",
+    "workers": 8,
+    "params": {
+      "rg_rel": 64.0,
+      "eps_rel": 0.3,
+      "screen_rel": 0.2,
+      "grid_rel": 0.25,
+      "margin_rel": 1.0,
+      "n_samples": 100,
+      "smooth_iters": 8,
+      "smooth_lambda": 0.25
+    }
+  },
+  "config_path": "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\experiments\\configs\\eurosis\\fermat.yaml",
+  "explore": false,
+  "key": {
+    "name": "fermat",
+    "runner": "fermat_grid",
+    "params": {
+      "rg_rel": 64.0,
+      "eps_rel": 0.3,
+      "screen_rel": 0.2,
+      "grid_rel": 0.25,
+      "margin_rel": 1.0,
+      "n_samples": 100,
+      "smooth_iters": 8,
+      "smooth_lambda": 0.25
+    },
+    "command": null,
+    "dataset_sha": "f332bc56d2108bc993c5f5141e8097728234f14c608ed7e09231fddf9075c42a",
+    "code:fermat_grid_eb.py": "2122bf684190c031b05d54b8a870acc1b8b1aad6656fb789c3f458b6d24852fc"
+  },
+  "git": {
+    "commit": "c3c62ba81b1b93a16661ce0bfc3c552adeb506f9",
+    "dirty": true
+  },
+  "started_utc": "2026-12-14T22:13:23.559689+00:00",
+  "elapsed_sec": 19.7,
+  "n_edges": 6462,
+  "machine": {
+    "host": "シュビィ",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  }
+}

@@ -1,0 +1,50 @@
+\section{Results}
+\label{sec:results}
+% 数値はすべて \Res{...}（tables/numbers.tex のマクロ）。手で書かない。
+% マクロ名は make_tables.py の規則: \Res{<Dataset><Method><Key>}
+%   Key = Ink, Dist, AmbOne, Vcc, WorseStraightPct, BetterStraightPct, PStraight, OutLenPct, BulgeVcc
+%   対比較: \Res{<Dataset>Vs{P,BetterPct,TiePct,WorsePct,MedianDiff}<Method>}
+% 主指標で負けた点も必ず書く。日本語版 sections_ja/results.tex も合わせて直す。
+% 評価は eurosis、調整は airlines
+
+\Cref{tab:res-eurosis,tab:res-airlines} list all metrics, and \cref{fig:teaser,fig:airlines} show
+the drawings.
+
+\paragraph{Comparison with bundling methods.}
+On eurosis, against every baseline our method crosses fewer unrelated cells on significantly
+more edges than it crosses more; on airlines this holds against EPB and S-EPB, but the difference
+from CUBu is not significant ($p=$\,\Res{AirlinesVsPCubu}).
+
+\paragraph{Comparison with straight lines.}
+On both datasets every bundling method, including ours, has more edges that cross more cells
+than straight lines than edges that cross fewer.
+
+\paragraph{Curves outside the layout.}
+The curves of the baselines stay inside the convex hull of the nodes, while
+\Res{EurosisFermatOutLenPct}\% of our curve length lies outside it on eurosis and
+\Res{AirlinesFermatOutLenPct}\% on airlines.
+On eurosis this fraction is small, but part of our result on airlines may come from edges routed
+around the layout.
+
+\paragraph{Ink and ambiguity.}
+Our method saves the least ink on eurosis (\Res{EurosisFermatInk}, against
+\Res{EurosisSepbInk}--\Res{EurosisCubuInk} for the baselines) and on airlines.
+Its ambiguity is the highest of all methods on both datasets
+(\Res{EurosisFermatAmbOne} on eurosis, against \Res{EurosisSepbAmbOne}--\Res{EurosisEpbAmbOne}).
+
+\begin{table}[tb]
+  \caption{Results on eurosis. Ink: ink reduction (higher is better); Dist.: distortion, curve
+    length over straight-line length; Amb.: ambiguity (lower is better for these two); $\sum\VCC$: $\VCC$ of
+    \cref{eq:vccex} summed over all edges (methods are compared edge by edge in the text); Out:
+    fraction of curve length outside the convex hull of the nodes.}
+  \label{tab:res-eurosis}
+  \scriptsize\centering
+  \resizebox{\columnwidth}{!}{\ResultTable{eurosis}}
+\end{table}
+
+\begin{table}[tb]
+  \caption{Results on airlines; columns as in \cref{tab:res-eurosis}.}
+  \label{tab:res-airlines}
+  \scriptsize\centering
+  \resizebox{\columnwidth}{!}{\ResultTable{airlines}}
+\end{table}

@@ -1,0 +1,24 @@
+$ python baselines/kdeeb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-kdeeb-c8e512c767\edges.json --h0 0.05 --decay 0.8 --iterations 20 --smooth 0.6 --step-rel 1.0
+nodes=1285, edges=7586, h0=0.05, decay=0.8, iterations=20, step_rel=1.0, smooth=0.6
+iter 1/20: h=0.05, points=137961 (0.3s)
+iter 2/20: h=0.04, points=298130 (0.7s)
+iter 3/20: h=0.032, points=500533 (1.1s)
+iter 4/20: h=0.0256, points=655682 (1.7s)
+iter 5/20: h=0.02048, points=755552 (2.2s)
+iter 6/20: h=0.01638, points=790629 (2.7s)
+iter 7/20: h=0.01311, points=771621 (3.4s)
+iter 8/20: h=0.01049, points=715916 (3.9s)
+iter 9/20: h=0.008389, points=618697 (4.5s)
+iter 10/20: h=0.006711, points=506475 (4.9s)
+iter 11/20: h=0.005369, points=410248 (5.4s)
+iter 12/20: h=0.004295, points=366172 (5.8s)
+iter 13/20: h=0.003436, points=344754 (6.2s)
+iter 14/20: h=0.002749, points=333904 (6.6s)
+iter 15/20: h=0.002199, points=320738 (7.0s)
+iter 16/20: h=0.001759, points=308758 (7.6s)
+iter 17/20: h=0.001407, points=297744 (7.9s)
+iter 18/20: h=0.001126, points=287970 (8.5s)
+iter 19/20: h=0.0009007, points=278670 (8.8s)
+iter 20/20: h=0.0007206, points=270410 (9.2s)
+
+

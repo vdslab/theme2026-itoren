@@ -1,0 +1,29 @@
+\section{無関係なノードへの入り込みの測り方}
+\label{sec:metric}
+% 英語版 sections/metric.tex の訳。2026-12-14 から標本化せず正確に数え、下界は引かない（reports/16）。
+
+描いたエッジが、接続していないノードの縄張りに何回入るかを数えたい。
+ノード $v$ の縄張りを、そのボロノイ領域~\cite{aurenhammer1991voronoi}とする。
+
+\paragraph{通過数}
+エッジ $e=(s,t)$ を曲線 $\gamma_e$ で描いたとき、$\gamma_e$ が交わるボロノイ領域を持つノード $v\notin\{s,t\}$ の集合を $C(e)$ とする。
+\emph{ボロノイ領域の通過数}
+\begin{equation}
+  \VCC(e) = |C(e)|
+  \label{eq:vccex}
+\end{equation}
+をエッジごとに数える（\cref{fig:vcc}）。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/vcc_map_ours_eurosis}
+  \caption{提案手法による eurosis の描画。各ノード $v$ の領域を、$v$ に接続していないエッジのうちその領域を通過したものの本数 $c(v)$ で塗った（対数目盛り）。
+    全ノードについての $c(v)$ の和は、\cref{tab:res-eurosis-ja}の $\sum\VCC$ である。下: $c(v)$ が最大の領域の周り。}
+  \label{fig:vcc}
+\end{figure}
+長いエッジでは、どう描いても避けられない通過がある。ただしその分は両端点だけで決まり、どの手法でも同じなので、エッジごとに手法を比べるときには打ち消し合う。
+
+\paragraph{レイアウトの外に出た曲線}
+エッジを外側へ膨らませるだけでも $\VCC$ は下がる。
+レイアウトの外周にあるノードの領域は外へ果てしなく広がっているので、外へ出た曲線は少ない領域しか通らないからである。
+そこで、曲線長のうちノードの凸包の外にある割合もあわせて報告する。

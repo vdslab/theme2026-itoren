@@ -1,0 +1,51 @@
+\section{Experimental Setup}
+\label{sec:experiments}
+% 日本語版 sections_ja/experiments.tex も合わせて直す
+
+\paragraph{Datasets.}
+We use two datasets: \emph{airlines}, the US airline network used by
+FDEB~\cite{holten2009fdeb} and later bundling papers (\Data{AirlinesNodes} nodes,
+\Data{AirlinesEdges} edges), and \emph{eurosis} (\Data{EurosisNodes} nodes,
+\Data{EurosisEdges} edges), a web-mapping study of science-in-society actors in 12 European countries
+distributed with Gephi~\cite{bastian2009gephi}\footnote{\url{https://github.com/gephi/gephi.github.io/tree/master/datasets}},
+using the same parameter values for both.
+Both files list many node pairs in both directions; we keep one undirected edge per pair so that
+every edge has the same weight in the scores.
+Eurosis has the strong cluster structure that our method targets: Louvain community detection
+yields a modularity of \Data{EurosisModularity}, against \Data{AirlinesModularity} for airlines.
+
+\paragraph{Baselines.}
+We compare with straight lines and three bundling methods: the image-based
+CUBu~\cite{vanderzwan2016cubu} and the graph-based edge-path bundling (EPB)~\cite{wallinger2022epb}
+and S-EPB~\cite{wallinger2023sepb}, its faster variant using graph spanners.
+We ran the authors' code: the Python code of EPB and S-EPB~\cite{wallinger2021epbcode}, and the
+CUDA code of CUBu~\cite{telea2026cubucode} with a command-line driver added in place of its
+interactive interface.
+We used $k=\Tune{EpbK}$ and $d=\Tune{EpbD}$ for EPB, $t=\Tune{SepbT}$ and $\rho=\Tune{SepbRho}$
+for S-EPB, an initial kernel radius of \Tune{CubuPR} of the image width and \Tune{CubuIterations}
+iterations for CUBu, and $m=\Tune{FermatRgRel}\,\dnn$, $\varepsilon=\Tune{FermatEpsRel}\,\dnn$,
+$R=\Tune{FermatScreenRel}\,\dnn$ and $h=0.25\,\dnn$ for our method.
+
+\paragraph{Metrics and test.}
+The primary metric is $\VCC$ (\cref{eq:vccex}).
+It counts cells, but the size of the count does not directly measure how hard an edge is to
+read: an edge that crosses twice as many cells is not necessarily twice as hard to read.
+We therefore compare methods edge by edge only by which count is smaller, and test the
+difference with a sign test ($\alpha=0.05$).
+The tables report the total number of crossings over all edges, i.e.\ how many times an edge
+crosses the cell of an unrelated node.
+As secondary metrics we report ink reduction, distortion and ambiguity as defined for
+EPB~\cite{wallinger2022epb}, and the fraction of curve length outside the convex hull of the nodes.
+Ambiguity is the fraction of nodes that appear connected to a node through nearly parallel
+curves but are not its neighbours, averaged over nodes; we compute it with the authors'
+code~\cite{wallinger2021epbcode}.
+
+% 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く
+\begin{figure*}[tb]
+  \centering
+  \Figure{compare_airlines.png}{0.9\textwidth}{Airlines: Straight / Ours / EPB / S-EPB / CUBu}
+  \caption{The airlines graph drawn as in \cref{fig:teaser}.
+    Our method routes part of the edges around the outside of the layout
+    (\Res{AirlinesFermatOutLenPct}\% of its curve length lies outside the convex hull of the nodes).}
+  \label{fig:airlines}
+\end{figure*}

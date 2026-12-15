@@ -1,0 +1,29 @@
+\section{実験の設定}
+\label{sec:experiments}
+
+\paragraph{データセット}
+データセットは 2 つ使う。FDEB~\cite{holten2009fdeb} 以降のバンドリングの論文で使われてきた米国の航空路線網 \emph{airlines}（ノード \Data{AirlinesNodes}、エッジ \Data{AirlinesEdges}）と、\emph{eurosis}（ノード \Data{EurosisNodes}、エッジ \Data{EurosisEdges}。欧州 12 か国の「科学と社会」に関わる組織のウェブ上のつながりを調べた研究のデータで、Gephi~\cite{bastian2009gephi} のサンプルとして配布されている\footnote{\url{https://github.com/gephi/gephi.github.io/tree/master/datasets}}）である。両方のデータで同じパラメータ値を使う。
+どちらのファイルも多くのノードの組を両方向に載せているので、スコアへの影響をすべてのエッジで等しくするため、組ごとに無向のエッジを 1 本だけ残した。
+eurosis は提案手法が狙うクラスタ構造の強いデータで、Louvain 法でコミュニティに分けたときのモジュラリティは \Data{EurosisModularity}（airlines は \Data{AirlinesModularity}）である。
+
+\paragraph{比較手法}
+直線と、3 つのバンドリング手法と比べる。画像ベースの CUBu~\cite{vanderzwan2016cubu}、グラフベースの edge-path bundling（EPB）~\cite{wallinger2022epb} と、グラフスパナを使ったその高速版 S-EPB~\cite{wallinger2023sepb} である。
+いずれも著者のコードで動かした。EPB と S-EPB は Python のコード~\cite{wallinger2021epbcode}、CUBu は CUDA のコード~\cite{telea2026cubucode}に、対話画面の代わりのコマンドラインの起動部分を足して使った。
+パラメータは、EPB では $k=\Tune{EpbK}$、$d=\Tune{EpbD}$、S-EPB では $t=\Tune{SepbT}$、$\rho=\Tune{SepbRho}$、CUBu では核の初期半径を画像の幅の \Tune{CubuPR}、反復を \Tune{CubuIterations} 回、提案手法では $m=\Tune{FermatRgRel}\,\dnn$、$\varepsilon=\Tune{FermatEpsRel}\,\dnn$、$R=\Tune{FermatScreenRel}\,\dnn$、$h=0.25\,\dnn$ とした。
+
+\paragraph{指標と検定}
+主指標は $\VCC$（\cref{eq:vccex}）である。
+$\VCC$ は通過した領域の数だが、数の大きさがそのまま読みにくさを表すわけではない。2 倍の領域を通過するエッジが 2 倍読みにくいとは言えない。
+そこで手法は、エッジごとに通過数の大小だけで比べ、差があるかを符号検定（$\alpha=0.05$）で調べる。
+表には、全エッジについての通過の総数、つまりエッジが無関係なノードの領域を通った回数を載せる。
+副指標として、EPB~\cite{wallinger2022epb} で定義された Ink Reduction・歪み・曖昧さと、曲線長のうちノードの凸包の外にある割合を報告する。
+曖昧さは、ほぼ平行な曲線を通じてあるノードとつながって見えるノードのうち、実際には隣接していないものの割合をノードについて平均したもので、著者のコード~\cite{wallinger2021epbcode} で計算した。
+
+% 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く
+\begin{figure*}[tb]
+  \centering
+  \Figure{compare_airlines.png}{0.9\textwidth}{Airlines}
+  \caption{airlines を、\cref{fig:teaser}と同じ条件で描いたもの。
+    提案手法は一部のエッジをレイアウトの外側に回す（曲線長の \Res{AirlinesFermatOutLenPct}\% がノードの凸包の外にある）。}
+  \label{fig:airlines}
+\end{figure*}

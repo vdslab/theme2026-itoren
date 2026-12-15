@@ -1,0 +1,43 @@
+{
+  "method": "fdeb",
+  "dataset": "airlines.json",
+  "round": "replay",
+  "grid": {
+    "S0": [
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0,
+      100.0,
+      300.0
+    ],
+    "K": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "threshold": [
+      0.2,
+      0.3,
+      0.4,
+      0.6
+    ]
+  },
+  "n_trials": 37,
+  "n_ok": 37,
+  "criterion": "Ink Reduction 最大（overshoot < 0.25 の中で）",
+  "chosen": {
+    "K": 0.1,
+    "S0": 30.0,
+    "method": "fdeb",
+    "threshold": 0.2,
+    "code_sha": "d3290f080b7f",
+    "distortion": 1.7786238844150317,
+    "ink_reduction": 0.5128405669777258,
+    "overshoot": 0.0,
+    "run_sec": 56.4,
+    "status": "ok"
+  },
+  "fixed": null
+}

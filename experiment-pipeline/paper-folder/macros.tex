@@ -1,0 +1,39 @@
+% main.tex（英語・投稿用）と main_ja.tex（日本語・確認用）で共有するマクロ。
+% 読み込む前に \JP（日本語メモの表示）を定義しておくこと。
+
+% ---------------------------------------------------------------- 執筆用マクロ
+% \TODO{...}: 未確定の箇所。投稿前に `grep -n TODO sections/*.tex main.tex` が空になること
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: \JP{#1}]}}}
+
+% 実験結果の数値は make_tables.py が tables/numbers.tex に書き出す（手で書かない）。
+% \Res{EurosisFermatVcc} → \ResEurosisFermatVcc。未生成なら赤い ?? を出してビルドは通す。
+\IfFileExists{tables/numbers.tex}{\input{tables/numbers.tex}}{}
+\newcommand{\Res}[1]{%
+  \ifcsname Res#1\endcsname\csname Res#1\endcsname
+  \else\textcolor{red}{\textbf{??}}\fi}
+
+% パラメータ調整の記録（\TuneFdebTrials など。make_tables.py が出す）。未生成なら赤い ??
+\newcommand{\Tune}[1]{%
+  \ifcsname Tune#1\endcsname\csname Tune#1\endcsname
+  \else\textcolor{red}{\textbf{??}}\fi}
+
+% データの規模（\DataEurosisNodes など。make_tables.py がデータセットの JSON から数える）
+\newcommand{\Data}[1]{%
+  \ifcsname Data#1\endcsname\csname Data#1\endcsname
+  \else\textcolor{red}{\textbf{??}}\fi}
+
+
+% 自動生成の表。無ければ枠だけ出す
+\newcommand{\ResultTable}[1]{%
+  \IfFileExists{tables/results_#1.tex}{\input{tables/results_#1.tex}}%
+  {\fbox{\parbox{0.9\columnwidth}{\centering\textcolor{red}{tables/results\_#1.tex \JP{未生成（make eval tables）}}}}}}
+
+% 図。ファイルが無ければ説明つきの枠を出す
+\newcommand{\Figure}[3]{%
+  \IfFileExists{figures/#1}{\includegraphics[width=#2]{#1}}%
+  {\fbox{\parbox[c][0.25#2]{#2}{\centering\small\textcolor{red}{figures/#1}\\[2pt]\JP{#3}}}}}
+
+% 記法
+\newcommand{\VCC}{\mathrm{VCC}}
+\newcommand{\dnn}{d}
+

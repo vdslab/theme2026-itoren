@@ -1,0 +1,262 @@
+{
+  "Straight": {
+    "distortion": 1.0,
+    "ambiguity": 1.9909762296785332,
+    "ambiguity_epb": {
+      "1": 0.635729309071844,
+      "2": 0.02373649846856329,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "dist_threshold_fractions": {
+      "10": 0.001988742591851119,
+      "100": 0.020248113010876867,
+      "1000": 0.26661725143199394
+    },
+    "confusion_score_sum": 89921577.38445818,
+    "vcc_bound_mean": 4.047802621434078,
+    "vcc": 8.319969159599074,
+    "vcc_median": 7.0,
+    "len_outside_frac": 0.0,
+    "bound_violations": 0
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-fermat-021dd66f88\\edges.json": {
+    "ink_reduction": 0.2939896545587113,
+    "ink_pixels_before": 174183,
+    "ink_pixels_after": 122975,
+    "distortion": 1.3544574526692226,
+    "ambiguity": 3.9993489112348986,
+    "ambiguity_epb": {
+      "1": 0.8218992508675018,
+      "2": 0.05521537465959399,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "node_edge_dist_median": 1859.0749450212563,
+    "node_edge_dist_q1": 931.7932299836999,
+    "node_edge_dist_q3": 3388.4129688508847,
+    "node_edge_dist_min": 0.5688055660540376,
+    "dist_threshold_fractions": {
+      "10": 2.978150303936784e-05,
+      "100": 0.002521500590666477,
+      "1000": 0.26996932505186944
+    },
+    "confusion_score_sum": 46472.48150449655,
+    "vcc": 8.303006939090208,
+    "vcc_median": 7.0,
+    "len_outside_frac": 0.14609054616562836,
+    "bound_violations": 0,
+    "bulge_control": {
+      "amplitude": 0.4245801502838731,
+      "distortion": 1.3544574528845217,
+      "vcc": 9.12644564379337,
+      "len_outside_frac": 0.3064033273853511
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-cubu-7b6f6116a1\\edges.json": {
+    "ink_reduction": 0.7094320341250294,
+    "ink_pixels_before": 174183,
+    "ink_pixels_after": 50612,
+    "distortion": 2.5403389091582893,
+    "ambiguity": 11.210414183173967,
+    "ambiguity_epb": {
+      "1": 0.9477638191545327,
+      "2": 0.21595868779239327,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "node_edge_dist_median": 1437.1304880969356,
+    "node_edge_dist_q1": 740.6028934220362,
+    "node_edge_dist_q3": 2858.571801356285,
+    "node_edge_dist_min": 0.0013033937191066095,
+    "dist_threshold_fractions": {
+      "10": 0.004847766883630432,
+      "100": 0.026932405915268316,
+      "1000": 0.3400286564240357
+    },
+    "confusion_score_sum": 279144093.8116369,
+    "vcc": 11.8727833461835,
+    "vcc_median": 11.0,
+    "len_outside_frac": 0.0001126874303458033,
+    "bound_violations": 0,
+    "bulge_control": {
+      "amplitude": 1.129640736617148,
+      "distortion": 2.5403389048646234,
+      "vcc": 10.66846569005397,
+      "len_outside_frac": 0.6011665067491481
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-cubu_default-c7073af6e6\\edges.json": {
+    "ink_reduction": 0.6522622758822618,
+    "ink_pixels_before": 174183,
+    "ink_pixels_after": 60570,
+    "distortion": 1.7442895710941535,
+    "ambiguity": 7.5232931559411105,
+    "ambiguity_epb": {
+      "1": 0.9382220523401019,
+      "2": 0.1282844672303049,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "node_edge_dist_median": 1619.2358417013816,
+    "node_edge_dist_q1": 792.1593008853806,
+    "node_edge_dist_q3": 3199.689111546692,
+    "node_edge_dist_min": 0.01909546416269411,
+    "dist_threshold_fractions": {
+      "10": 0.003378546067021618,
+      "100": 0.030099172405121093,
+      "1000": 0.3156012058199675
+    },
+    "confusion_score_sum": 136573848.30376482,
+    "vcc": 11.056283731688511,
+    "vcc_median": 10.0,
+    "len_outside_frac": 7.640102333823456e-05,
+    "bound_violations": 0,
+    "bulge_control": {
+      "amplitude": 0.6772935064509511,
+      "distortion": 1.7442895654015231,
+      "vcc": 9.652274479568234,
+      "len_outside_frac": 0.451533131987524
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-epb-8ea7b122d9\\edges.json": {
+    "ink_reduction": 0.43441093562517585,
+    "ink_pixels_before": 174183,
+    "ink_pixels_after": 98516,
+    "distortion": 1.072854350958019,
+    "ambiguity": 3.82690266989261,
+    "ambiguity_epb": {
+      "1": 0.7773050102843586,
+      "2": 0.045927501381315905,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "node_edge_dist_median": 1808.0694814370297,
+    "node_edge_dist_q1": 875.5278900044776,
+    "node_edge_dist_q3": 3381.805292636681,
+    "node_edge_dist_min": 0.010869958681687534,
+    "dist_threshold_fractions": {
+      "10": 0.002452010416907952,
+      "100": 0.02454326756033236,
+      "1000": 0.28469131472099696
+    },
+    "confusion_score_sum": 114318539.26710618,
+    "vcc": 9.402467232074017,
+    "vcc_median": 8.0,
+    "len_outside_frac": 0.0,
+    "bound_violations": 0,
+    "bulge_control": {
+      "amplitude": 0.17642208840698004,
+      "distortion": 1.0728543521094482,
+      "vcc": 8.811102544333076,
+      "len_outside_frac": 0.05770616852807531
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-ffteb-d22e83cd92\\edges.json": {
+    "ink_reduction": 0.8861197705861077,
+    "ink_pixels_before": 174183,
+    "ink_pixels_after": 19836,
+    "distortion": 2.5210970527232046,
+    "ambiguity": 35.42735709948825,
+    "ambiguity_epb": {
+      "1": 0.9474701242112753,
+      "2": 0.21343341990227588,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "node_edge_dist_median": 1448.055712591684,
+    "node_edge_dist_q1": 721.7605206444389,
+    "node_edge_dist_q3": 2845.036376039515,
+    "node_edge_dist_min": 0.0008942456543038036,
+    "dist_threshold_fractions": {
+      "10": 0.005224999255462424,
+      "100": 0.02836191806115797,
+      "1000": 0.3451378387232339
+    },
+    "confusion_score_sum": 255777168.93407243,
+    "vcc": 11.855050115651503,
+    "vcc_median": 12.0,
+    "len_outside_frac": 0.00038807738351621896,
+    "bound_violations": 0,
+    "bulge_control": {
+      "amplitude": 1.1191337881609797,
+      "distortion": 2.521097057436717,
+      "vcc": 10.639167309175019,
+      "len_outside_frac": 0.5986388724087632
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-ffteb_default-3522dbce54\\edges.json": {
+    "ink_reduction": 0.8369186430363469,
+    "ink_pixels_before": 174183,
+    "ink_pixels_after": 28406,
+    "distortion": 2.1445509018887057,
+    "ambiguity": 20.489081170168934,
+    "ambiguity_epb": {
+      "1": 0.945822738302341,
+      "2": 0.17946430126928795,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "node_edge_dist_median": 1520.6392244500921,
+    "node_edge_dist_q1": 736.0954171485506,
+    "node_edge_dist_q3": 3058.588073621691,
+    "node_edge_dist_min": 0.007315907663790427,
+    "dist_threshold_fractions": {
+      "10": 0.002554591149599108,
+      "100": 0.026932405915268316,
+      "1000": 0.33713654157332373
+    },
+    "confusion_score_sum": 78248243.64385009,
+    "vcc": 11.989205859676176,
+    "vcc_median": 11.0,
+    "len_outside_frac": 0.00031037585258556784,
+    "bound_violations": 0,
+    "bulge_control": {
+      "amplitude": 0.9102289425209165,
+      "distortion": 2.1445509014871114,
+      "vcc": 10.249036237471087,
+      "len_outside_frac": 0.5395371544881202
+    }
+  },
+  "C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\results\\runs\\airlines-sepb-d1a8311804\\edges.json": {
+    "ink_reduction": 0.43075386231721813,
+    "ink_pixels_before": 174183,
+    "ink_pixels_after": 99153,
+    "distortion": 1.0820781053472805,
+    "ambiguity": 3.8219940692664913,
+    "ambiguity_epb": {
+      "1": 0.7854697717501417,
+      "2": 0.04554416818833352,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "node_edge_dist_median": 1802.1185921923122,
+    "node_edge_dist_q1": 872.2343164765189,
+    "node_edge_dist_q3": 3380.0743574633148,
+    "node_edge_dist_min": 0.03237605358813217,
+    "dist_threshold_fractions": {
+      "10": 0.003011240862869415,
+      "100": 0.025390385869007714,
+      "1000": 0.28613406309045963
+    },
+    "confusion_score_sum": 177972053.81302935,
+    "vcc": 9.41171935235158,
+    "vcc_median": 8.0,
+    "len_outside_frac": 0.0,
+    "bound_violations": 0,
+    "bulge_control": {
+      "amplitude": 0.18785702530294657,
+      "distortion": 1.0820781070182481,
+      "vcc": 8.838858905165766,
+      "len_outside_frac": 0.06745623062780004
+    }
+  }
+}

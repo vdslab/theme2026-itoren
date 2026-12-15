@@ -1,0 +1,19 @@
+$ python baselines/ffteb.py --dataset C:\Users\lotus\thesis2026-itoren\experiment-pipeline\eurosis.json --out C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\.tmp-eurosis-ffteb-833da7ec04\edges.json --h0 0.15 --decay 0.7 --step-rel 0.5 --iterations 15 --smooth 0.5 --image 1000
+nodes=1285, edges=7586, h0=0.15, decay=0.7, iterations=15, step_rel=0.5, smooth=0.5, image=1000
+iter 1/15: h=0.15, points=222304 (0.5s)
+iter 2/15: h=0.105, points=600118 (1.0s)
+iter 3/15: h=0.0735, points=1087017 (1.9s)
+iter 4/15: h=0.05145, points=1382371 (3.1s)
+iter 5/15: h=0.03601, points=1680551 (4.3s)
+iter 6/15: h=0.02521, points=1700706 (5.5s)
+iter 7/15: h=0.01765, points=1586372 (6.7s)
+iter 8/15: h=0.01235, points=1374936 (7.8s)
+iter 9/15: h=0.008647, points=1148806 (8.7s)
+iter 10/15: h=0.006053, points=955854 (9.6s)
+iter 11/15: h=0.004237, points=811623 (10.4s)
+iter 12/15: h=0.002966, points=763572 (11.1s)
+iter 13/15: h=0.002076, points=745135 (11.9s)
+iter 14/15: h=0.001453, points=732419 (12.4s)
+iter 15/15: h=0.001017, points=719237 (12.9s)
+
+
